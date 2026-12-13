@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+
+const sections = /^(tech|papers|practice)\//;
+const entries = (await getCollection('docs', (e) => sections.test(e.id) && !e.data.draft))
+  .filter((e) => e.data.date)
+  .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime())
+  .slice(0, 8);
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+{entries.length > 0 && (
+  <section class="ink-recent not-content">
+    <h2>最近写的</h2>
+    <ul>
+      {entries.map((e) => (
+        <li>
+          <time datetime={fmt(e.data.date!)}>{fmt(e.data.date!)}</time>
+          <a href={`/${e.id}/`}>{e.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

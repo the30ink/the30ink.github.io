@@ -1,0 +1,21 @@
+---
+title: the30ink
+description: 读过的、做过的、想过的。
+template: splash
+hero:
+  title: the30ink
+  tagline: 读过的、做过的、想过的。
+tableOfContents: false
+lastUpdated: false
+pagefind: false
+---
+
+import Recent from '../../components/Recent.astro';
+
+<nav class="ink-sections not-content" aria-label="栏目">
+  <a href="/tech/"><span class="name">技术</span><span class="desc">值得反复读的技术文章，和读完之后的整理</span></a>
+  <a href="/papers/"><span class="name">论文</span><span class="desc">读过的论文：解决什么问题、怎么做的、对我有什么用</span></a>
+  <a href="/practice/"><span class="name">实践</span><span class="desc">动手做过的事情，结果和踩过的坑</span></a>
+</nav>
+
+<Recent />
