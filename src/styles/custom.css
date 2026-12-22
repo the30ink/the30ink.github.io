@@ -11,7 +11,6 @@
     'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
   --sl-line-height: 1.85;
   --sl-nav-height: 0rem; /* the header scrolls with the page */
-  --sl-mobile-toc-height: 0rem;
   --ink-gutter: clamp(20px, 5vw, 48px);
 
   /* Dark theme (Starlight default scope) */
@@ -486,67 +485,12 @@ a.ink-cover:hover img {
   color: var(--sl-color-white);
 }
 
-.ink-toc-mobile {
-  display: none;
-}
-
 .ink-title {
   margin-bottom: 36px;
 }
 
-.ink-toc {
-  display: none;
-}
-
-@media (min-width: 72rem) {
-  /* Title across both columns, then the text with the contents list beside it. */
-  .ink-with-toc {
-    display: grid;
-    grid-template-columns: minmax(0, 46rem) 15rem;
-    justify-content: space-between;
-  }
-
-  .ink-with-toc > main {
-    display: contents;
-  }
-
-  .ink-with-toc .content-panel:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .ink-toc {
-    display: block;
-    grid-area: 2 / 2;
-  }
-
-  .ink-toc starlight-toc {
-    position: sticky;
-    top: 32px;
-    display: block;
-    max-height: calc(100vh - 64px);
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-
-  .ink-toc h2 {
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--sl-color-white);
-  }
-
-  .ink-toc a {
-    display: block;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--sl-color-gray-3);
-    text-decoration: none;
-  }
-
-  .ink-toc a:hover,
-  .ink-toc a[aria-current='true'] {
-    color: var(--sl-color-accent);
-  }
+main:has(.ink-title.article) .sl-markdown-content {
+  max-width: 46rem;
 }
 
 .sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
@@ -716,34 +660,6 @@ a.ink-cover:hover img {
 }
 
 /* ---------- Narrow screens ---------- */
-
-@media (max-width: 71.99rem) {
-  .ink-toc-mobile {
-    display: block;
-    margin-top: 28px;
-    padding-block: 12px;
-    border-block: 1px solid var(--sl-color-gray-5);
-  }
-
-  .ink-toc-mobile summary {
-    cursor: pointer;
-    font-size: 15px;
-  }
-
-  .ink-toc-mobile ul {
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 15px;
-  }
-
-  .ink-toc-mobile a {
-    display: block;
-    padding-block: 6px;
-    color: var(--sl-color-gray-2);
-    text-decoration: none;
-  }
-}
 
 @media (max-width: 820px) {
   .ink-header {

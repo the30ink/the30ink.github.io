@@ -13,6 +13,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       lastUpdated: true,
       pagination: false,
+      tableOfContents: false,
       customCss: [
         '@fontsource/noto-serif-sc/600.css',
         '@fontsource-variable/newsreader/standard.css',
@@ -23,7 +24,6 @@ export default defineConfig({
       components: {
         Header: './src/components/Header.astro',
         PageTitle: './src/components/PageTitle.astro',
-        PageSidebar: './src/components/PageSidebar.astro',
         TwoColumnContent: './src/components/TwoColumnContent.astro',
         Footer: './src/components/Footer.astro',
       },

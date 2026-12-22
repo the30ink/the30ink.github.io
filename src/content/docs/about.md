@@ -1,7 +1,6 @@
 ---
 title: 关于
 description: 这个站是什么。
-tableOfContents: false
 lastUpdated: false
 ---
 

@@ -19,7 +19,7 @@ src/content/docs/
   <section>/index.mdx  Section landing page (rendered by PostList.astro)
 src/sections.ts               Section names, order and descriptions; article queries
 src/routeData.ts              Turns Starlight's sidebar off (navigation is in the header)
-src/components/               Header, PageTitle, Footer, TwoColumnContent, PageSidebar override
+src/components/               Header, PageTitle, Footer, TwoColumnContent override
                               Starlight's; Home and PostList render the article lists
 src/assets/covers/            Cover images
 src/styles/custom.css         All theme customization
@@ -53,7 +53,6 @@ Only repost what the owner asked for. Create `src/content/docs/reposts/<slug>.md
 
 ```yaml
 bilingual: true
-tableOfContents: false
 source:
   title: Original title
   author: Original author
@@ -74,7 +73,6 @@ English paragraph.
 中文段落。
 ```
 
-- No contents list on reposts (`tableOfContents: false`); the owner finds it cluttered.
 - Keep the original wording and links untouched. Keep every link in the Chinese too.
 - Download the images into `src/assets/<slug>/`, with Chinese alt text.
 - X links: fetch `https://api.fxtwitter.com/<user>/status/<id>` instead of x.com. It returns JSON with no API key, including the full text of X Articles (`tweet.article.content.blocks`) and image URLs. Source: github.com/FxEmbed/FxEmbed.
@@ -91,6 +89,7 @@ Minimal and quiet. Keep to the existing system in `custom.css`:
 - Noto Serif SC with Newsreader for Latin (`--ink-display`) for headings only. English originals use Newsreader (`--ink-latin`). Chinese body text uses the system sans stack.
 - The logo is the wordmark *the***30***ink* in Newsreader. No drop, no symbol.
 - Covers are fine-line drawings in 石青 tints only, one per article.
+- No contents list (“本页内容”) on any page; it's off in `astro.config.mjs`. The owner finds it cluttered.
 - No boxed cards, shadows, gradients or decorative icons. Structure with whitespace and thin rules.
 - Check both light and dark themes and a ~390px mobile width after visual changes.
 

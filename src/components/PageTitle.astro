@@ -1,7 +1,7 @@
 ---
 import { isoDate, sectionOf } from '../sections';
 
-const { entry, toc } = Astro.locals.starlightRoute;
+const { entry } = Astro.locals.starlightRoute;
 const { title, description, date, cover, source, bilingual } = entry.data;
 const isHome = entry.id === '' || entry.id === 'index';
 const section = sectionOf(entry.id);
@@ -43,12 +43,6 @@ const modes = [
       </div>
     )}
     {description && <p class="desc">{description}</p>}
-    {toc && toc.items.length > 1 && (
-      <details class="ink-toc-mobile">
-        <summary>目录</summary>
-        <ul>{toc.items.slice(1).map((i) => <li><a href={`#${i.slug}`}>{i.text}</a></li>)}</ul>
-      </details>
-    )}
   </div>
 )}
 

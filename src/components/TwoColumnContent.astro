@@ -1,8 +1,7 @@
 ---
-const { toc, entry } = Astro.locals.starlightRoute;
+const { entry } = Astro.locals.starlightRoute;
 ---
 
-<div class:list={['ink-wrap', { 'ink-with-toc': toc }]} data-bilingual={entry.data.bilingual || undefined}>
+<div class="ink-wrap" data-bilingual={entry.data.bilingual || undefined}>
   <slot />
-  {toc && <aside class="ink-toc print:hidden"><slot name="right-sidebar" /></aside>}
 </div>

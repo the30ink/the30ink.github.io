@@ -4,7 +4,6 @@ description: 从机器码、高级语言到提示词，写软件的摩擦一再�
 date: 2026-12-22
 cover: ../../../assets/covers/leap.svg
 bilingual: true
-tableOfContents: false
 source:
   title: We are entering the software singularity
   author: Boris Cherny
