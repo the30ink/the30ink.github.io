@@ -13,11 +13,11 @@ source:
 
 <div lang="en">
 
-In 1948, the era of software began. Starting with machine code, we began to program by loading virtual instructions into a computer’s memory rather than using physical punch cards and switches as we had done in the decades prior. We then built the first high level languages, which increased in sophistication over the coming decades: from COBOL, to Prolog, to Python and Haskell and Java and every language family in between. Now, we write prompts that the model uses to generate source code.
+In 1948, the era of software began. Starting with machine code, we began to program by loading virtual instructions into a computer’s memory rather than using physical punch cards and switches as we had done in the decades prior. We then built the first high level languages. These increased in sophistication over the coming decades: from COBOL, to Prolog, to Python and Haskell and Java and every language family in between. Now, we write prompts that the model uses to generate source code.
 
 </div>
 
-1948 年，软件时代开始了。最早是机器码：我们把虚拟的指令载入计算机内存来编程，不必再像此前几十年那样使用实体的打孔卡和开关。接着我们造出了第一批高级语言，它们在之后几十年里越来越精巧：从 COBOL 到 Prolog，再到 Python、Haskell、Java，以及其间的每一个语言家族。现在，我们写提示词，由模型据此生成源代码。
+1948 年，软件时代开始了。最早是机器码：我们把虚拟的指令载入计算机内存来编程，不必再像此前几十年那样使用实体的打孔卡和开关。接着我们造出了第一批高级语言。它们在之后几十年里越来越精巧：从 COBOL 到 Prolog，再到 Python、Haskell、Java，以及其间的每一个语言家族。现在，我们写提示词，由模型据此生成源代码。
 
 <div lang="en">
 
@@ -158,3 +158,5 @@ What comes next? That is up to all of us.
 </div>
 
 接下来会发生什么？这取决于我们所有人。
+
+![提示符和一个等待输入的橙色光标](../../../assets/software-singularity/prompt.webp)
