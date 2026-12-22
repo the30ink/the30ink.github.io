@@ -13,15 +13,13 @@ source:
   date: 2026-12-21
 ---
 
-1948 年，软件时代开始了。最早是机器码：我们把虚拟的指令载入计算机内存来编程，不必再像此前几十年那样使用实体的打孔卡和开关。接着我们造出了第一批高级语言，它们在之后几十年里越来越精巧：从 COBOL 到 Prolog，再到 Python、Haskell、Java，以及其间的每一个语言家族。现在，我们写提示词，由模型据此生成源代码。
-
 <div lang="en">
 
 In 1948, the era of software began. Starting with machine code, we began to program by loading virtual instructions into a computer’s memory rather than using physical punch cards and switches as we had done in the decades prior. We then built the first high level languages, which increased in sophistication over the coming decades: from COBOL, to Prolog, to Python and Haskell and Java and every language family in between. Now, we write prompts that the model uses to generate source code.
 
 </div>
 
-如果按语言把[“所有程序”画成一张图](<https://claude.ai/code/cshk_01VZTty4Yxz4ZChr33PmboDWT8MSEt2pkYuJSayKAV7jby>)，就能比较不同时期表达同一个程序需要多少代码。横轴是该语言问世的年份。
+1948 年，软件时代开始了。最早是机器码：我们把虚拟的指令载入计算机内存来编程，不必再像此前几十年那样使用实体的打孔卡和开关。接着我们造出了第一批高级语言，它们在之后几十年里越来越精巧：从 COBOL 到 Prolog，再到 Python、Haskell、Java，以及其间的每一个语言家族。现在，我们写提示词，由模型据此生成源代码。
 
 <div lang="en">
 
@@ -29,9 +27,9 @@ If we [plot the universe of programs](<https://claude.ai/code/cshk_01VZTty4Yxz4Z
 
 </div>
 
-![不同年代的语言表达同一批程序所需的字符数：从机器码、高级语言到提示词，一路下降](../../../assets/software-singularity/dots.webp)
+如果按语言把[“所有程序”画成一张图](<https://claude.ai/code/cshk_01VZTty4Yxz4ZChr33PmboDWT8MSEt2pkYuJSayKAV7jby>)，就能比较不同时期表达同一个程序需要多少代码。横轴是该语言问世的年份。
 
-这张图只是粗略地反映了我所说的*摩擦*，经济学家可能会叫它*交易成本*：一个人想要某样东西，到机器把它做出来，中间的那部分损耗。从这个角度看，软件编程有三个截然不同的时代：
+![不同年代的语言表达同一批程序所需的字符数：从机器码、高级语言到提示词，一路下降](../../../assets/software-singularity/dots.webp)
 
 <div lang="en">
 
@@ -39,9 +37,7 @@ This is an imperfect proxy for what I call *friction*, or economists might call 
 
 </div>
 
-1. 机器码与汇编（1948–1957）
-2. 高级语言（1957–2024）
-3. 用提示词驱动 AI（2024 至今）
+这张图只是粗略地反映了我所说的*摩擦*，经济学家可能会叫它*交易成本*：一个人想要某样东西，到机器把它做出来，中间的那部分损耗。从这个角度看，软件编程有三个截然不同的时代：
 
 <div lang="en">
 
@@ -51,7 +47,9 @@ This is an imperfect proxy for what I call *friction*, or economists might call 
 
 </div>
 
-比起计算机硬件的 0 和 1，高级语言更接近英语。和汇编相比，把一个程序变成现实的摩擦下降了一个数量级：写出能用的软件，敲的键更少了，需要的专门教育和领域知识也更少了。一部分苦活交给了编译器，程序员的产出随之提高。同时，更高的抽象层次让更多人能够进入这一行。对程序员的需求因此上升，世界上的软件数量急剧膨胀，人们也更容易想到用软件去解决范围大得多的问题。在大半个世纪里，软件从一项专注于政府和科研的小众技术，成长为支撑现代生活大部分领域的东西，从交通、金融，到医疗、商业和娱乐。然而，绝大多数本可以用软件解决的问题并没有被解决，因为世界上的程序员仍然相对太少。很多时候，成本实在太高，不值得去做。
+1. 机器码与汇编（1948–1957）
+2. 高级语言（1957–2024）
+3. 用提示词驱动 AI（2024 至今）
 
 <div lang="en">
 
@@ -59,9 +57,9 @@ High level languages were closer to English than to the ones-and-zeros of comput
 
 </div>
 
-![历年来世界上会编程的人数，用星球大小表示：1955 年 1,200 人，2025 年 4,700 万人，提示词时代可能是 83 亿人](../../../assets/software-singularity/planets.webp)
+比起计算机硬件的 0 和 1，高级语言更接近英语。和汇编相比，把一个程序变成现实的摩擦下降了一个数量级：写出能用的软件，敲的键更少了，需要的专门教育和领域知识也更少了。一部分苦活交给了编译器，程序员的产出随之提高。同时，更高的抽象层次让更多人能够进入这一行。对程序员的需求因此上升，世界上的软件数量急剧膨胀，人们也更容易想到用软件去解决范围大得多的问题。在大半个世纪里，软件从一项专注于政府和科研的小众技术，成长为支撑现代生活大部分领域的东西，从交通、金融，到医疗、商业和娱乐。然而，绝大多数本可以用软件解决的问题并没有被解决，因为世界上的程序员仍然相对太少。很多时候，成本实在太高，不值得去做。
 
-几年前，摩擦*又一次*开始下降，又是一个数量级，因为 LLM 已经强大到可以让我们通过提示词来创造程序，而不必手写源代码。摩擦还在继续下降：今天写一个程序需要的提示词，比一年前更少。模型能够独立完成的任务长度，以熟练人类所需的时间计算，2025 年 3 月[大约是五十分钟](<https://arxiv.org/html/2503.14499v1>)，现在[大致是三十到四十小时](<https://metr.org/blog/2026-11-20-q4-2026-capability-update/>)，实际使用中往往还要长得多。我们从硬件走到机器码，再到高级语言，再到 agent，再到[管理 agent 的 agent](<https://code.claude.com/docs/en/claude-projects>)。
+![历年来世界上会编程的人数，用星球大小表示：1955 年 1,200 人，2025 年 4,700 万人，提示词时代可能是 83 亿人](../../../assets/software-singularity/planets.webp)
 
 <div lang="en">
 
@@ -69,7 +67,7 @@ A few years ago, friction began to drop *again*, by another order of magnitude, 
 
 </div>
 
-模型越来越会写代码，因此整个行业里由它们写的代码占比也越来越高。Claude Code 在 2025 年 2 月发布时，Anthropic 合并的代码中只有百分之几是 Claude 写的。十五个月后，这个比例超过了 80%。今天已经接近 [100%](<https://www.youtube.com/watch?v=Ghu6Od2nCuA>)，而我自己有一年多没有手写过一行代码了。在 Google，新代码中由 AI 编写的比例在大约一年半里[增长到原来的三倍，达到四分之三](<https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated>)。由 LLM 编写更多代码，[正在](<https://techcrunch.com/2026/02/12/spotify-says-its-best-developers-havent-written-a-line-of-code-since-december-thanks-to-ai/>)[整个](<https://www.fool.com/earnings/call-transcripts/2026/05/05/shopify-shop-q1-2026-earnings-transcript/>)[行业](<https://techcrunch.com/2026/05/08/airbnb-says-ai-now-writes-60-of-its-new-code/>)[变得](<https://www.carscoops.com/2026/04/gm-ai-autonomy-code/>)[越来越普遍](<https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai>)。
+几年前，摩擦*又一次*开始下降，又是一个数量级，因为 LLM 已经强大到可以让我们通过提示词来创造程序，而不必手写源代码。摩擦还在继续下降：今天写一个程序需要的提示词，比一年前更少。模型能够独立完成的任务长度，以熟练人类所需的时间计算，2025 年 3 月[大约是五十分钟](<https://arxiv.org/html/2503.14499v1>)，现在[大致是三十到四十小时](<https://metr.org/blog/2026-11-20-q4-2026-capability-update/>)，实际使用中往往还要长得多。我们从硬件走到机器码，再到高级语言，再到 agent，再到[管理 agent 的 agent](<https://code.claude.com/docs/en/claude-projects>)。
 
 <div lang="en">
 
@@ -77,7 +75,7 @@ Models are becoming better at writing code, and as a result, they are writing an
 
 </div>
 
-写代码的摩擦下降，软件开发的节奏随之加快。在 Anthropic，一名产品工程师的产出，相当于几年前 [10 到 100](<https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm#:~:text=the%20preceding%20quarter.-,Operating,-Efficiency>) 名工程师的产出，而且产出的增长速度本身也在加快（这里说的不是[模型研究](<https://www.anthropic.com/institute/recursive-self-improvement>)的加速，而是我们为自己和客户开发产品的速度）。即使代码产量更高了，交付后的缺陷却[大幅减少](<https://claude.dev/blog/solving-code-review-at-anthropic/>)，可靠性和性能也因此得到改善。过去一年里，我们当中很多人已经不再手动编写、调试和优化代码；把代码一步步送上生产环境的过程，也越来越自动化。Claude Code 是用 Claude 写的，我们把代码发布到生产环境的工具也是。
+模型越来越会写代码，因此整个行业里由它们写的代码占比也越来越高。Claude Code 在 2025 年 2 月发布时，Anthropic 合并的代码中只有百分之几是 Claude 写的。十五个月后，这个比例超过了 80%。今天已经接近 [100%](<https://www.youtube.com/watch?v=Ghu6Od2nCuA>)，而我自己有一年多没有手写过一行代码了。在 Google，新代码中由 AI 编写的比例在大约一年半里[增长到原来的三倍，达到四分之三](<https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated>)。由 LLM 编写更多代码，[正在](<https://techcrunch.com/2026/02/12/spotify-says-its-best-developers-havent-written-a-line-of-code-since-december-thanks-to-ai/>)[整个](<https://www.fool.com/earnings/call-transcripts/2026/05/05/shopify-shop-q1-2026-earnings-transcript/>)[行业](<https://techcrunch.com/2026/05/08/airbnb-says-ai-now-writes-60-of-its-new-code/>)[变得](<https://www.carscoops.com/2026/04/gm-ai-autonomy-code/>)[越来越普遍](<https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai>)。
 
 <div lang="en">
 
@@ -85,7 +83,7 @@ As the friction to write code declines, so the pace of software development acce
 
 </div>
 
-走到这一步并不是一条直线。3 月，我发布了一个 bug，让 [Claude 变得健忘](<https://www.anthropic.com/engineering/april-23-postmortem>)，持续了两周。这个改动通过了我们所有的人工检查和自动检查。事后我们把全部代码都放进视野，重新跑了一遍审查，Opus 4.6 仍然没有发现它，而十周后发布的 Opus 4.7 发现了。从高级语言走向提示词的路上，我经历过许多这样的失误；每一次失败都是一个测试用例，我会检查它、反复改进，并把解决办法自动化，让它不再发生。
+写代码的摩擦下降，软件开发的节奏随之加快。在 Anthropic，一名产品工程师的产出，相当于几年前 [10 到 100](<https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm#:~:text=the%20preceding%20quarter.-,Operating,-Efficiency>) 名工程师的产出，而且产出的增长速度本身也在加快（这里说的不是[模型研究](<https://www.anthropic.com/institute/recursive-self-improvement>)的加速，而是我们为自己和客户开发产品的速度）。即使代码产量更高了，交付后的缺陷却[大幅减少](<https://claude.dev/blog/solving-code-review-at-anthropic/>)，可靠性和性能也因此得到改善。过去一年里，我们当中很多人已经不再手动编写、调试和优化代码；把代码一步步送上生产环境的过程，也越来越自动化。Claude Code 是用 Claude 写的，我们把代码发布到生产环境的工具也是。
 
 <div lang="en">
 
@@ -93,9 +91,9 @@ Getting there was not a straight path. In March I shipped a bug that [made Claud
 
 </div>
 
-![一个人能撬动的力量：语言、印刷机、软件、AI，一个比一个大](../../../assets/software-singularity/leverage.webp)
+走到这一步并不是一条直线。3 月，我发布了一个 bug，让 [Claude 变得健忘](<https://www.anthropic.com/engineering/april-23-postmortem>)，持续了两周。这个改动通过了我们所有的人工检查和自动检查。事后我们把全部代码都放进视野，重新跑了一遍审查，Opus 4.6 仍然没有发现它，而十周后发布的 Opus 4.7 发现了。从高级语言走向提示词的路上，我经历过许多这样的失误；每一次失败都是一个测试用例，我会检查它、反复改进，并把解决办法自动化，让它不再发生。
 
-产品开发之所以加速，部分原因是我们不断找出并解决各个环节的瓶颈：[设计](<https://claude.com/product/design>)、[编码](<https://claude.com/product/claude-code>)、[权限提示](<https://claude.com/resources/articles/auto-mode-default-in-claude-code>)、[代码审查](<https://claude.com/product/code-review>)、[代码合并](<https://code.claude.com/docs/en/approvals>)、[安全审查](<https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code>)，以及其他流程。因为我们的基础设施是用代码表达的，模型就有了双重杠杆：它既写代码，又通过更好的基础设施，让这些代码更快、更便宜地送到用户手里。提速也有很大一部分来自文化：在 Anthropic，个人有权尝试新想法，有权提出并负责大块的产品领域和业务线，做事时很少有不必要的繁文缛节和官僚流程。于是，一个人负责的工作范围正在迅速扩大：过去需要几十名甚至几百名工程师的产品和功能，现在常常由一两名工程师负责。非常小的团队，有时只有一两个人，正在构建新的[编程语言](<https://github.com/anthropics/rattle>)、[浏览器](<https://github.com/senko/swb>)和[操作系统](<https://omarchy.org/>)（它们属于我们这个行业造过的最复杂的软件）。在越来越多的领域里，我们得不断去找更难的问题交给模型。
+![一个人能撬动的力量：语言、印刷机、软件、AI，一个比一个大](../../../assets/software-singularity/leverage.webp)
 
 <div lang="en">
 
@@ -103,7 +101,7 @@ The acceleration in product development is driven partly by repeatedly identifyi
 
 </div>
 
-构建软件遇到的摩擦变少，完成工作所需的时间也在急剧缩短。过去，我参与的软件项目以周、月、年来计算。大型新产品、重大的基础设施迁移和新系统，有时需要几百甚至几千名工程师花上很多年。现在，一个项目要花这么久已经极为罕见。过去几百名工程师花几年做的事，现在几名工程师花几个[月](<https://www.anthropic.com/research/migrating-api-to-rust>)就能做完。从想法到上线的距离还在继续缩短。我在自己的工作里看到这一点，在同事的工作里看到这一点，也在和朋友、[客户](<https://www.salesforce.com/news/stories/how-engineering-became-agentic/>)以及 [CTO](<https://claude.com/office-hours>) 们的交谈中听到这一点。
+产品开发之所以加速，部分原因是我们不断找出并解决各个环节的瓶颈：[设计](<https://claude.com/product/design>)、[编码](<https://claude.com/product/claude-code>)、[权限提示](<https://claude.com/resources/articles/auto-mode-default-in-claude-code>)、[代码审查](<https://claude.com/product/code-review>)、[代码合并](<https://code.claude.com/docs/en/approvals>)、[安全审查](<https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code>)，以及其他流程。因为我们的基础设施是用代码表达的，模型就有了双重杠杆：它既写代码，又通过更好的基础设施，让这些代码更快、更便宜地送到用户手里。提速也有很大一部分来自文化：在 Anthropic，个人有权尝试新想法，有权提出并负责大块的产品领域和业务线，做事时很少有不必要的繁文缛节和官僚流程。于是，一个人负责的工作范围正在迅速扩大：过去需要几十名甚至几百名工程师的产品和功能，现在常常由一两名工程师负责。非常小的团队，有时只有一两个人，正在构建新的[编程语言](<https://github.com/anthropics/rattle>)、[浏览器](<https://github.com/senko/swb>)和[操作系统](<https://omarchy.org/>)（它们属于我们这个行业造过的最复杂的软件）。在越来越多的领域里，我们得不断去找更难的问题交给模型。
 
 <div lang="en">
 
@@ -111,7 +109,7 @@ As building software hits less friction, the time it takes to complete work is c
 
 </div>
 
-例外仍然存在：有些大型基础设施项目依然要花很多个月；影响大量用户、或者需要多个团队协调的重大产品改动，也仍然可能耗时很久。多数情况下，拖慢进度的是与非工程部门、其他团队和组织之间的协调，或者公司自身的流程。在某些情况下，要引导模型写出正确的代码、连贯的系统和好用的产品，仍然需要大量人力。这也是我自己感到吃力的地方，我预计更先进的模型很快会改善它。
+构建软件遇到的摩擦变少，完成工作所需的时间也在急剧缩短。过去，我参与的软件项目以周、月、年来计算。大型新产品、重大的基础设施迁移和新系统，有时需要几百甚至几千名工程师花上很多年。现在，一个项目要花这么久已经极为罕见。过去几百名工程师花几年做的事，现在几名工程师花几个[月](<https://www.anthropic.com/research/migrating-api-to-rust>)就能做完。从想法到上线的距离还在继续缩短。我在自己的工作里看到这一点，在同事的工作里看到这一点，也在和朋友、[客户](<https://www.salesforce.com/news/stories/how-engineering-became-agentic/>)以及 [CTO](<https://claude.com/office-hours>) 们的交谈中听到这一点。
 
 <div lang="en">
 
@@ -119,9 +117,9 @@ There are still exceptions: some large infrastructure projects continue to take 
 
 </div>
 
-![逼近事件视界](../../../assets/software-singularity/inside.webp)
+例外仍然存在：有些大型基础设施项目依然要花很多个月；影响大量用户、或者需要多个团队协调的重大产品改动，也仍然可能耗时很久。多数情况下，拖慢进度的是与非工程部门、其他团队和组织之间的协调，或者公司自身的流程。在某些情况下，要引导模型写出正确的代码、连贯的系统和好用的产品，仍然需要大量人力。这也是我自己感到吃力的地方，我预计更先进的模型很快会改善它。
 
-看清前方正变得越来越难。刚组建 Claude Code 团队时，我们会做六个月的路线图，规划产品的方向。第一份路线图用了 4 到 6 个月完成；下一份用了 2 到 3 个月；再下一份是一个月；后来我们放弃了长期路线图，转而专注于改进我们的*流程*：怎样迭代，怎样弄清楚下一步该做什么。作为一个团队，我们设定目标，商定共同的做法，然后由个人和小组自己决定怎么到达那里。我越来越发现，构建软件所需的大部分工作已经不再是写代码，而是*说清楚*应该构建什么：产品要解决的问题、高层的系统设计、验证假设的流程。一旦能把这些讲明白，我们就把执行交给 Claude 去构建，自己去构想下一个大主意。
+![逼近事件视界](../../../assets/software-singularity/inside.webp)
 
 <div lang="en">
 
@@ -129,7 +127,7 @@ It is becoming harder to see ahead. When I started the Claude Code team, we buil
 
 </div>
 
-我常常问自己，未来的软件会是什么样子。想象一下，向 1950 年的程序员解释 Chromium，或者向 1970 年代的游戏开发者解释《侠盗猎车手》。因为抽象层次还没有堆到足够高，又因为创造软件是一个缓慢而繁琐的过程，当时的人很难想象这样的大型应用，更不用说市场会需要更多的互联网应用和家用电子游戏。我也会想，怎么向我的祖父解释（他是六七十年代的程序员）：如今靠提示词，不是工程师的人也能在眨眼之间写出自己想要的软件。随着我们沿着抽象的阶梯往上走，我们有了一种新的、更高级的语言来表达代码，而它原来就是英语（或者日语、西班牙语……）！这两件事在几十年前听起来一定都不可能。十年之后，会有什么今天听起来不可能的东西存在呢？
+看清前方正变得越来越难。刚组建 Claude Code 团队时，我们会做六个月的路线图，规划产品的方向。第一份路线图用了 4 到 6 个月完成；下一份用了 2 到 3 个月；再下一份是一个月；后来我们放弃了长期路线图，转而专注于改进我们的*流程*：怎样迭代，怎样弄清楚下一步该做什么。作为一个团队，我们设定目标，商定共同的做法，然后由个人和小组自己决定怎么到达那里。我越来越发现，构建软件所需的大部分工作已经不再是写代码，而是*说清楚*应该构建什么：产品要解决的问题、高层的系统设计、验证假设的流程。一旦能把这些讲明白，我们就把执行交给 Claude 去构建，自己去构想下一个大主意。
 
 <div lang="en">
 
@@ -137,7 +135,7 @@ I often find myself asking what the software of the future will look like. Imagi
 
 </div>
 
-作为程序员，很容易陷在日常事务里。但退一步看，过去这几年是一次相变。一个小团队可以做多出一个数量级的工作，快上一个数量级，去挑战最难的软件项目。而在过去，如果团队太小，或者没有合适的教育和经验，这些项目根本够不着。前方越来越难看清，因为等我们能想象出它的时候，已经可以直接把它造出来了。每一天，我都觉得限制不再是代码，而是我自己想象下一步的能力。
+我常常问自己，未来的软件会是什么样子。想象一下，向 1950 年的程序员解释 Chromium，或者向 1970 年代的游戏开发者解释《侠盗猎车手》。因为抽象层次还没有堆到足够高，又因为创造软件是一个缓慢而繁琐的过程，当时的人很难想象这样的大型应用，更不用说市场会需要更多的互联网应用和家用电子游戏。我也会想，怎么向我的祖父解释（他是六七十年代的程序员）：如今靠提示词，不是工程师的人也能在眨眼之间写出自己想要的软件。随着我们沿着抽象的阶梯往上走，我们有了一种新的、更高级的语言来表达代码，而它原来就是英语（或者日语、西班牙语……）！这两件事在几十年前听起来一定都不可能。十年之后，会有什么今天听起来不可能的东西存在呢？
 
 <div lang="en">
 
@@ -145,7 +143,7 @@ It is easy to get caught up in the day-to-day as a programmer, but stepping back
 
 </div>
 
-我们正在进入软件奇点：构建软件比规划软件更快的那个临界点。这个概念比 [Good](<https://gwern.net/doc/ai/1966-good.pdf>)、[Vinge](<https://edoras.sdsu.edu/~vinge/misc/singularity.html>)、[Kurzweil](<https://www.thekurzweillibrary.com/images/SingularityisNear_Chapter1.pdf>) 和 [Hanson](<https://spectrum.ieee.org/economics-of-the-singularity>) 所说的奇点更窄。它不要求机器比我们更聪明，只要求机器把想法变成可用软件的速度，快过我们决定下一步做什么的速度。也许，它就是一场更普遍的奇点正在形成的第一个证据。
+作为程序员，很容易陷在日常事务里。但退一步看，过去这几年是一次相变。一个小团队可以做多出一个数量级的工作，快上一个数量级，去挑战最难的软件项目。而在过去，如果团队太小，或者没有合适的教育和经验，这些项目根本够不着。前方越来越难看清，因为等我们能想象出它的时候，已经可以直接把它造出来了。每一天，我都觉得限制不再是代码，而是我自己想象下一步的能力。
 
 <div lang="en">
 
@@ -153,10 +151,12 @@ We are entering the software singularity: the point at which software becomes fa
 
 </div>
 
-接下来会发生什么？这取决于我们所有人。
+我们正在进入软件奇点：构建软件比规划软件更快的那个临界点。这个概念比 [Good](<https://gwern.net/doc/ai/1966-good.pdf>)、[Vinge](<https://edoras.sdsu.edu/~vinge/misc/singularity.html>)、[Kurzweil](<https://www.thekurzweillibrary.com/images/SingularityisNear_Chapter1.pdf>) 和 [Hanson](<https://spectrum.ieee.org/economics-of-the-singularity>) 所说的奇点更窄。它不要求机器比我们更聪明，只要求机器把想法变成可用软件的速度，快过我们决定下一步做什么的速度。也许，它就是一场更普遍的奇点正在形成的第一个证据。
 
 <div lang="en">
 
 What comes next? That is up to all of us.
 
 </div>
+
+接下来会发生什么？这取决于我们所有人。

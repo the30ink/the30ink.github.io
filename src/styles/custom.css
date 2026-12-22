@@ -591,84 +591,83 @@ a.ink-cover:hover img {
 }
 
 /* ---------- Bilingual ----------
- * Each Chinese block is followed by its English original in <div lang="en">.
- * The grid puts them side by side; images and rules take both columns.
+ * Each English block, in <div lang="en">, is followed by its Chinese translation.
+ * One column: the pair sits close together, the translation in gray.
  */
 
 [data-bilingual] .sl-markdown-content {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 72px;
+  max-width: 44rem;
   margin-top: 40px;
 }
 
 [data-bilingual] .sl-markdown-content > * {
-  grid-column: 1;
-  margin: 0 !important;
+  margin: 36px 0 0 !important;
+}
+
+[data-bilingual] .sl-markdown-content > :first-child {
+  margin-top: 0 !important;
+}
+
+[data-bilingual] .sl-markdown-content > :is(p, ul, ol) {
   font-size: 17px;
-  line-height: 1.95;
+  line-height: 1.9;
 }
 
 [data-bilingual] .sl-markdown-content > [lang='en'] {
-  grid-column: 2;
   font-family: var(--ink-latin);
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: 20px;
+  line-height: 1.6;
 }
 
-[data-bilingual] [lang='en'] :is(p, li) {
-  color: var(--sl-color-gray-3);
-  transition: color 0.2s;
+[data-bilingual] .sl-markdown-content > p:has(> img) {
+  margin-block: 48px !important;
 }
 
-[data-bilingual] :hover + [lang='en'] :is(p, li),
-[data-bilingual] [lang='en']:hover :is(p, li) {
-  color: var(--sl-color-gray-1);
+[data-bilingual] .sl-markdown-content > .sl-heading-wrapper,
+[data-bilingual] .sl-markdown-content > [lang='en']:has(+ .sl-heading-wrapper) {
+  margin-top: 72px !important;
 }
 
-[data-bilingual] .sl-markdown-content > :is(hr, p:has(> img)) {
-  grid-column: 1 / -1;
-}
-
-[data-bilingual] .sl-markdown-content img {
-  width: auto;
-  max-width: min(100%, 52rem);
-  max-height: 36rem;
-}
-
-[data-bilingual] .sl-markdown-content > .sl-heading-wrapper {
-  grid-column: 1;
-  padding-top: 28px;
-}
-
-[data-bilingual] .sl-markdown-content > .sl-heading-wrapper + [lang='en'] {
-  align-self: end;
-  font-size: 24px;
+[data-bilingual] .sl-markdown-content > [lang='en']:has(+ .sl-heading-wrapper) {
+  font-size: 1.7rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
-[data-bilingual] .sl-heading-wrapper + [lang='en'] p {
-  color: var(--sl-color-gray-2);
+[data-bilingual] [lang='en']:has(+ .sl-heading-wrapper) p {
+  color: var(--sl-color-white);
 }
 
+/* 对照: the translation under its original */
+:root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + * {
+  margin-top: 10px !important;
+}
+
+:root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + :is(p, ul, ol) {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+:root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + *,
+:root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + * :is(li, h2, h3) {
+  color: var(--sl-color-gray-3);
+}
+
+:root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + .sl-heading-wrapper {
+  margin-top: 0 !important;
+}
+
+:root:not([data-reading='zh']) [data-bilingual] [lang='en'] + .sl-heading-wrapper :is(h2, h3) {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* 中文 / English: one language only */
 [data-reading='zh'] [data-bilingual] .sl-markdown-content > [lang='en'],
-[data-reading='en'] [data-bilingual] .sl-markdown-content > :has(+ [lang='en']) {
+[data-reading='en'] [data-bilingual] .sl-markdown-content > [lang='en'] + *,
+[data-reading='en'] [data-bilingual] :is(.ink-toc > *, .ink-toc-mobile) {
   display: none;
-}
-
-[data-reading='zh'] [data-bilingual] .sl-markdown-content,
-[data-reading='en'] [data-bilingual] .sl-markdown-content {
-  grid-template-columns: minmax(0, 44rem);
-}
-
-[data-reading='zh'] [data-bilingual] .sl-markdown-content > *,
-[data-reading='en'] [data-bilingual] .sl-markdown-content > * {
-  grid-column: 1;
-}
-
-[data-reading='en'] [data-bilingual] [lang='en'] :is(p, li) {
-  color: var(--sl-color-gray-1);
 }
 
 /* ---------- Footer ---------- */
@@ -778,20 +777,5 @@ a.ink-cover:hover img {
 
   .ink-list article.first {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  [data-bilingual] .sl-markdown-content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-  }
-
-  [data-bilingual] .sl-markdown-content > *,
-  [data-bilingual] .sl-markdown-content > [lang='en'],
-  [data-bilingual] .sl-markdown-content > :is(hr, p:has(> img)) {
-    grid-column: 1;
-  }
-
-  [data-bilingual] .sl-markdown-content > [lang='en'] {
-    margin-top: -16px !important;
   }
 }
