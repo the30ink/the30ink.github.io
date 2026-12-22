@@ -1,7 +1,7 @@
 ---
 title: 我们正在进入软件奇点
 date: 2026-12-22
-cover: ../../../assets/covers/leap.svg
+cover: ../../../assets/covers/punchcard.webp
 bilingual: true
 source:
   title: We are entering the software singularity
