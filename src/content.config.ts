@@ -6,10 +6,27 @@ export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
     schema: docsSchema({
-      extend: z.object({
-        // Publish date, shown on the home page "recent" list.
-        date: z.coerce.date().optional(),
-      }),
+      extend: ({ image }) =>
+        z.object({
+          // Publish date. Articles without one are not listed anywhere.
+          date: z.coerce.date().optional(),
+          // Cover image, 8:5.
+          cover: image().optional(),
+          // Shown large at the top of the home page (the newest featured article wins).
+          featured: z.boolean().default(false),
+          // Chinese on the left, English on the right. See CLAUDE.md for the markup.
+          bilingual: z.boolean().default(false),
+          // Where a reposted article comes from.
+          source: z
+            .object({
+              title: z.string(),
+              author: z.string(),
+              url: z.string().url(),
+              site: z.string(),
+              date: z.coerce.date(),
+            })
+            .optional(),
+        }),
     }),
   }),
 };

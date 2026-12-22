@@ -1,0 +1,42 @@
+---
+import { getPosts, isoDate, sectionOf, sections, type Post } from '../sections';
+
+const posts = await getPosts();
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const recent = posts.filter((p) => p !== lead).slice(0, 6);
+const label = (p: Post) => sectionOf(p.id)!.name + (p.data.bilingual ? ' · 中英对照' : '');
+---
+
+<div class="ink-home not-content">
+  <h1 id="_top">读过的、做过的、想过的。</h1>
+  {lead && (
+    <a class="ink-lead" href={`/${lead.id}/`}>
+      {lead.data.cover && <span class="ink-cover wide"><img src={lead.data.cover.src} width={lead.data.cover.width} height={lead.data.cover.height} alt="" /></span>}
+      <div class="text">
+        <div>
+          <p class="ink-meta"><span>{label(lead)}</span><time datetime={isoDate(lead.data.date!)}>{isoDate(lead.data.date!)}</time></p>
+          <h2>{lead.data.title}</h2>
+        </div>
+        <p class="desc">{lead.data.description}</p>
+      </div>
+    </a>
+  )}
+  {recent.length > 0 && (
+    <section>
+      <h2>最近更新</h2>
+      <div class:list={['ink-grid', { two: recent.length === 2 || recent.length === 4 }]}>
+        {recent.map((p) => (
+          <a href={`/${p.id}/`}>
+            {p.data.cover && <span class="ink-cover"><img src={p.data.cover.src} width={p.data.cover.width} height={p.data.cover.height} alt="" loading="lazy" /></span>}
+            <p class="ink-meta"><span>{label(p)}</span><time datetime={isoDate(p.data.date!)}>{isoDate(p.data.date!)}</time></p>
+            <h3>{p.data.title}</h3>
+            <p class="desc">{p.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  <nav class="ink-sections" aria-label="栏目">
+    {sections.map((s) => <a href={`/${s.dir}/`}><span class="name">{s.name}</span><span class="desc">{s.desc}</span></a>)}
+  </nav>
+</div>

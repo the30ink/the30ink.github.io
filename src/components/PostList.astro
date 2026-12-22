@@ -1,0 +1,40 @@
+---
+import { getPosts, isoDate } from '../sections';
+
+interface Props {
+  section: string;
+}
+const posts = await getPosts(Astro.props.section);
+---
+
+<div class="ink-list not-content">
+  {posts.length === 0 && <p class="empty">还没有文章。</p>}
+  {posts.map(({ id, data }, i) => (
+    <article class={i === 0 ? 'first' : undefined}>
+      {data.cover && (
+        <a class="ink-cover" href={`/${id}/`} tabindex="-1" aria-hidden="true">
+          <img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt="" />
+        </a>
+      )}
+      <div>
+        <a href={`/${id}/`}>
+          <h2>{data.title}</h2>
+          {data.source && <span class="original" lang="en">{data.source.title}</span>}
+        </a>
+        <p class="desc">{data.description}</p>
+        <p class="ink-meta">
+          {data.source ? (
+            <>
+              <span>{data.source.author}</span>
+              <time datetime={isoDate(data.source.date)}>{isoDate(data.source.date)}</time>
+              {data.bilingual && <span>中英对照</span>}
+              <a href={data.source.url}>{data.source.site} ↗</a>
+            </>
+          ) : (
+            <time datetime={isoDate(data.date!)}>{isoDate(data.date!)}</time>
+          )}
+        </p>
+      </div>
+    </article>
+  ))}
+</div>
