@@ -37,7 +37,7 @@ Create `src/content/docs/<section>/<slug>.md`. Use a short English kebab-case sl
 title: 中文标题
 description: 一句话说明这篇讲什么
 date: 2026-12-13        # required to appear on the home and section pages
-cover: ../../../assets/covers/<name>.svg   # 8:5, also cropped to 21:9 at the top of the article
+cover: ../../../assets/covers/<name>.webp  # 8:5, also cropped to 21:9 at the top of the article
 featured: true          # optional: the large article on the home page (newest one wins)
 ---
 ```
@@ -86,10 +86,10 @@ English paragraph.
 ## Design rules
 
 Minimal and quiet. Keep to the existing system in `custom.css`:
-- One accent color only: 石青 `#2E6A86` (light) / `#6FA6C0` (dark). No new colors.
+- One accent color only: 石青 `#2E6A86` (light) / `#6FA6C0` (dark). No new colors in the interface.
 - Noto Serif SC with Newsreader for Latin (`--ink-display`) for headings only. English originals use Newsreader (`--ink-latin`). Chinese body text uses the system sans stack.
 - The logo is the wordmark *the***30***ink* in Newsreader. No drop, no symbol.
-- Covers are fine-line drawings in 石青 tints only, one per article.
+- Covers are one warm illustrated scene per article, drawn from what the article says: cream, apricot, ochre, terracotta, brick and plum, with one small touch of 石青, paper grain and a tiny figure. No text in them.
 - No contents list (“本页内容”) on any page; it's off in `astro.config.mjs`. The owner finds it cluttered.
 - No boxed cards, shadows, gradients or decorative icons. Structure with whitespace and thin rules.
 - Check both light and dark themes and a ~390px mobile width after visual changes.
