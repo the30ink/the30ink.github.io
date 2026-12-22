@@ -21,7 +21,7 @@ const posts = await getPosts(Astro.props.section);
           <h2>{data.title}</h2>
           {data.source && <span class="original" lang="en">{data.source.title}</span>}
         </a>
-        <p class="desc">{data.description}</p>
+        {data.description && <p class="desc">{data.description}</p>}
         <p class="ink-meta">
           {data.source ? (
             <>
