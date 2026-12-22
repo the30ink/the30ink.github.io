@@ -665,8 +665,7 @@ a.ink-cover:hover img {
 
 /* 中文 / English: one language only */
 [data-reading='zh'] [data-bilingual] .sl-markdown-content > [lang='en'],
-[data-reading='en'] [data-bilingual] .sl-markdown-content > [lang='en'] + *,
-[data-reading='en'] [data-bilingual] :is(.ink-toc > *, .ink-toc-mobile) {
+[data-reading='en'] [data-bilingual] .sl-markdown-content > [lang='en'] + * {
   display: none;
 }
 

@@ -53,6 +53,7 @@ Only repost what the owner asked for. Create `src/content/docs/reposts/<slug>.md
 
 ```yaml
 bilingual: true
+tableOfContents: false
 source:
   title: Original title
   author: Original author
@@ -73,7 +74,7 @@ English paragraph.
 中文段落。
 ```
 
-- Add `tableOfContents: false` only when the article has no headings.
+- No contents list on reposts (`tableOfContents: false`); the owner finds it cluttered.
 - Keep the original wording and links untouched. Keep every link in the Chinese too.
 - Download the images into `src/assets/<slug>/`, with Chinese alt text.
 - X links: fetch `https://api.fxtwitter.com/<user>/status/<id>` instead of x.com. It returns JSON with no API key, including the full text of X Articles (`tweet.article.content.blocks`) and image URLs. Source: github.com/FxEmbed/FxEmbed.
