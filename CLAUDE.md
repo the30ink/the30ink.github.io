@@ -15,11 +15,11 @@ src/content/docs/
   tech/                技术 — tech articles and notes
   papers/              论文 — paper notes
   practice/            实践 — hands-on practice write-ups
-  reposts/             转载 — other people's articles, translated side by side
+  reposts/             转载 — other people's articles, translated paragraph by paragraph
   <section>/index.mdx  Section landing page (rendered by PostList.astro)
 src/sections.ts               Section names, order and descriptions; article queries
 src/routeData.ts              Turns Starlight's sidebar off (navigation is in the header)
-src/components/               Header, PageTitle, Footer, TwoColumnContent, PageSidebar override
+src/components/               Header, PageTitle, Footer, TwoColumnContent override
                               Starlight's; Home and PostList render the article lists
 src/assets/covers/            Cover images
 src/styles/custom.css         All theme customization
@@ -53,7 +53,6 @@ Only repost what the owner asked for. Create `src/content/docs/reposts/<slug>.md
 
 ```yaml
 bilingual: true
-tableOfContents: false
 source:
   title: Original title
   author: Original author
@@ -62,16 +61,16 @@ source:
   date: 2026-12-17        # when the original was published
 ```
 
-Each Chinese block is followed by its English original in `<div lang="en">`, with blank lines inside the div. CSS puts the pair side by side (stacked on phones). Pair paragraphs, lists and headings one to one; images stand alone and take the full width.
+Each English block, in `<div lang="en">` with blank lines inside the div, is followed by its Chinese translation. CSS sets them in one column, the translation close under the original in gray. Pair paragraphs, lists and headings one to one; images stand alone.
 
 ```md
-中文段落。
-
 <div lang="en">
 
 English paragraph.
 
 </div>
+
+中文段落。
 ```
 
 - Keep the original wording and links untouched. Keep every link in the Chinese too.
@@ -90,6 +89,7 @@ Minimal and quiet. Keep to the existing system in `custom.css`:
 - Noto Serif SC with Newsreader for Latin (`--ink-display`) for headings only. English originals use Newsreader (`--ink-latin`). Chinese body text uses the system sans stack.
 - The logo is the wordmark *the***30***ink* in Newsreader. No drop, no symbol.
 - Covers are fine-line drawings in 石青 tints only, one per article.
+- No contents list (“本页内容”) on any page; it's off in `astro.config.mjs`. The owner finds it cluttered.
 - No boxed cards, shadows, gradients or decorative icons. Structure with whitespace and thin rules.
 - Check both light and dark themes and a ~390px mobile width after visual changes.
 
