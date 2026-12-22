@@ -49,6 +49,8 @@ featured: true          # optional: the large article on the home page (newest o
 
 ## Reposting an article (转载)
 
+Use the `repost` skill (`.claude/skills/repost/`): it covers the whole job, from fetching to going live. The format it follows:
+
 Only repost what the owner asked for. Create `src/content/docs/reposts/<slug>.md` with the frontmatter above plus:
 
 ```yaml
