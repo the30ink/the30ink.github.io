@@ -1,0 +1,78 @@
+---
+import { isoDate, sectionOf } from '../sections';
+
+const { entry, toc } = Astro.locals.starlightRoute;
+const { title, description, date, cover, source, bilingual } = entry.data;
+const isHome = entry.id === '' || entry.id === 'index';
+const section = sectionOf(entry.id);
+const modes = [
+  ['both', '对照'],
+  ['zh', '中文'],
+  ['en', 'English'],
+];
+---
+
+{isHome ? null : !date ? (
+  <div class="ink-title">
+    <h1 id="_top">{title}</h1>
+    {description && <p class="desc">{description}</p>}
+  </div>
+) : (
+  <div class="ink-title article">
+    <p class="ink-meta">
+      {section && <a href={`/${section.dir}/`}>{section.name}</a>}
+      {bilingual && <span>中英对照</span>}
+      {!source && <time datetime={isoDate(date)}>{isoDate(date)}</time>}
+    </p>
+    <h1 id="_top">{title}</h1>
+    {source && <p class="original" lang="en">{source.title}</p>}
+    {cover && <span class="ink-cover wide"><img src={cover.src} width={cover.width} height={cover.height} alt="" /></span>}
+    {source && (
+      <div class="ink-source">
+        <span>作者 {source.author}</span>
+        <span>原文发表于 {isoDate(source.date)}</span>
+        <span>转载于 {isoDate(date)}</span>
+        <a href={source.url}>阅读原文（{source.site}）↗</a>
+        {bilingual && (
+          <div class="ink-modes" role="group" aria-label="阅读语言" hidden>
+            {modes.map(([id, name]) => (
+              <button type="button" data-mode={id} aria-pressed={String(id === 'both')}>{name}</button>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
+    {description && <p class="desc">{description}</p>}
+    {toc && toc.items.length > 1 && (
+      <details class="ink-toc-mobile">
+        <summary>目录</summary>
+        <ul>{toc.items.slice(1).map((i) => <li><a href={`#${i.slug}`}>{i.text}</a></li>)}</ul>
+      </details>
+    )}
+  </div>
+)}
+
+<script>
+  const group = document.querySelector<HTMLElement>('.ink-modes');
+  if (group) {
+    const buttons = [...group.querySelectorAll('button')];
+    const set = (mode: string) => {
+      document.documentElement.dataset.reading = mode;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        set(b.dataset.mode!);
+        try {
+          localStorage.setItem('ink-reading', b.dataset.mode!);
+        } catch {}
+      }),
+    );
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('ink-reading');
+    } catch {}
+    set(buttons.some((b) => b.dataset.mode === saved) ? saved! : 'both');
+    group.hidden = false;
+  }
+</script>

@@ -12,14 +12,21 @@ export default defineConfig({
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       favicon: '/favicon.svg',
       lastUpdated: true,
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/the30ink' }],
-      customCss: ['lxgw-wenkai-screen-webfont/lxgwwenkaiscreen.css', './src/styles/custom.css'],
-      sidebar: [
-        { label: '技术', items: [{ autogenerate: { directory: 'tech' } }] },
-        { label: '论文', items: [{ autogenerate: { directory: 'papers' } }] },
-        { label: '实践', items: [{ autogenerate: { directory: 'practice' } }] },
-        { label: '关于', link: '/about/' },
+      pagination: false,
+      customCss: [
+        '@fontsource/noto-serif-sc/600.css',
+        '@fontsource-variable/newsreader/standard.css',
+        '@fontsource-variable/newsreader/standard-italic.css',
+        './src/styles/custom.css',
       ],
+      routeMiddleware: './src/routeData.ts',
+      components: {
+        Header: './src/components/Header.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        PageSidebar: './src/components/PageSidebar.astro',
+        TwoColumnContent: './src/components/TwoColumnContent.astro',
+        Footer: './src/components/Footer.astro',
+      },
     }),
   ],
 });

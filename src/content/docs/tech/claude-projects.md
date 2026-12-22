@@ -2,6 +2,8 @@
 title: Claude Projects（新版）拆解：架构、Remote Control 与实践
 description: 新版 Claude Projects 的协调者与 thread 架构、本地 thread 背后的 Remote Control，以及额度、仓库和中转站共存的实践经验。
 date: 2026-12-13
+cover: ../../../assets/covers/threads.svg
+featured: true
 ---
 
 > 资料来源：Claude Code 官方文档、Claude 帮助中心、官方博客，以及实际使用中的排查与测试。

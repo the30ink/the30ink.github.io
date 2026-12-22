@@ -1,0 +1,23 @@
+---
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+
+const { source, date, bilingual } = Astro.locals.starlightRoute.entry.data;
+---
+
+{date && (
+  <div class="ink-end">
+    {source ? (
+      <p>
+        原文 <a href={source.url} lang="en">{source.title}</a>，作者 {source.author}，版权归原作者所有。
+        {bilingual && '中文由 the30ink 翻译整理。'}
+      </p>
+    ) : (
+      <LastUpdated />
+    )}
+  </div>
+)}
+<footer class="ink-footer">
+  <span class="tagline">读过的、做过的、想过的。</span>
+  <a href="https://github.com/the30ink">GitHub</a>
+  <span>© {new Date().getFullYear()} the30ink</span>
+</footer>
