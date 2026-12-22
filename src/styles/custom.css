@@ -434,7 +434,6 @@ a.ink-cover:hover img {
 }
 
 .ink-title.article > .desc {
-  max-width: 44rem;
   margin-top: 28px;
   font-size: 18px;
   text-wrap: pretty;
@@ -489,10 +488,6 @@ a.ink-cover:hover img {
   margin-bottom: 36px;
 }
 
-main:has(.ink-title.article) .sl-markdown-content {
-  max-width: 46rem;
-}
-
 .sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
   font-family: var(--ink-display);
   font-weight: 600;
@@ -534,13 +529,19 @@ main:has(.ink-title.article) .sl-markdown-content {
   padding: 0.1em 0.35em;
 }
 
+/* Text runs as wide as the cover; tall images stay within one screen. */
+.sl-markdown-content p > img:only-child {
+  width: auto;
+  max-height: 44rem;
+  margin-inline: auto;
+}
+
 /* ---------- Bilingual ----------
  * Each English block, in <div lang="en">, is followed by its Chinese translation.
  * One column: the pair sits close together, the translation in gray.
  */
 
 [data-bilingual] .sl-markdown-content {
-  max-width: 44rem;
   margin-top: 40px;
 }
 
@@ -559,8 +560,8 @@ main:has(.ink-title.article) .sl-markdown-content {
 
 [data-bilingual] .sl-markdown-content > [lang='en'] {
   font-family: var(--ink-latin);
-  font-size: 20px;
-  line-height: 1.6;
+  font-size: clamp(20px, 1.7vw, 22px);
+  line-height: 1.65;
 }
 
 [data-bilingual] .sl-markdown-content > p:has(> img) {
@@ -589,8 +590,8 @@ main:has(.ink-title.article) .sl-markdown-content {
 }
 
 :root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + :is(p, ul, ol) {
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: clamp(16px, 1.35vw, 17px);
+  line-height: 1.85;
 }
 
 :root:not([data-reading='zh']) [data-bilingual] .sl-markdown-content > [lang='en'] + *,

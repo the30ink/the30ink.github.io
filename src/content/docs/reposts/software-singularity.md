@@ -1,6 +1,5 @@
 ---
 title: 我们正在进入软件奇点
-description: 从机器码、高级语言到提示词，写软件的摩擦一再下降。当构建比规划还快，限制就不再是代码。
 date: 2026-12-22
 cover: ../../../assets/covers/leap.svg
 bilingual: true

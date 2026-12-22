@@ -73,6 +73,7 @@ English paragraph.
 中文段落。
 ```
 
+- Translation only: no intro, summary or comment of our own, and no `description`.
 - Keep the original wording and links untouched. Keep every link in the Chinese too.
 - Download the images into `src/assets/<slug>/`, with Chinese alt text.
 - X links: fetch `https://api.fxtwitter.com/<user>/status/<id>` instead of x.com. It returns JSON with no API key, including the full text of X Articles (`tweet.article.content.blocks`) and image URLs. Source: github.com/FxEmbed/FxEmbed.

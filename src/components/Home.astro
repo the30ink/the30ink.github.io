@@ -17,7 +17,7 @@ const label = (p: Post) => sectionOf(p.id)!.name + (p.data.bilingual ? ' · 中�
           <p class="ink-meta"><span>{label(lead)}</span><time datetime={isoDate(lead.data.date!)}>{isoDate(lead.data.date!)}</time></p>
           <h2>{lead.data.title}</h2>
         </div>
-        <p class="desc">{lead.data.description}</p>
+        {lead.data.description && <p class="desc">{lead.data.description}</p>}
       </div>
     </a>
   )}
@@ -30,7 +30,7 @@ const label = (p: Post) => sectionOf(p.id)!.name + (p.data.bilingual ? ' · 中�
             {p.data.cover && <span class="ink-cover"><img src={p.data.cover.src} width={p.data.cover.width} height={p.data.cover.height} alt="" loading="lazy" /></span>}
             <p class="ink-meta"><span>{label(p)}</span><time datetime={isoDate(p.data.date!)}>{isoDate(p.data.date!)}</time></p>
             <h3>{p.data.title}</h3>
-            <p class="desc">{p.data.description}</p>
+            {p.data.description && <p class="desc">{p.data.description}</p>}
           </a>
         ))}
       </div>
