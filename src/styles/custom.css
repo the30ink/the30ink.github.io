@@ -679,46 +679,6 @@ a.ink-cover:hover img {
   object-fit: cover;
 }
 
-/* Two fixed lines of room, so the page doesn't move as cues change. */
-.ink-talk .subs {
-  min-height: 92px;
-  margin-top: 20px;
-  text-align: center;
-  text-wrap: balance;
-}
-
-.ink-talk .subs[hidden] {
-  display: none;
-}
-
-.ink-talk .subs span {
-  display: block;
-}
-
-.ink-talk .subs .zh {
-  color: var(--sl-color-white);
-  font-size: 1.25rem;
-  line-height: 1.6;
-}
-
-.ink-talk .subs .en {
-  margin-top: 4px;
-  color: var(--sl-color-gray-3);
-  font-family: var(--ink-latin);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-@media (max-width: 640px) {
-  .ink-talk .subs {
-    min-height: 160px;
-  }
-
-  .ink-talk .subs .zh {
-    font-size: 1.125rem;
-  }
-}
-
 .ink-talk .play {
   position: absolute;
   inset-inline-start: clamp(16px, 3vw, 36px);

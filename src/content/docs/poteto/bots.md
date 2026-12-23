@@ -10,7 +10,6 @@ talk:
   original: "Why AI Agents Are Turning Into Bots"
   duration: "1:02:38"
   youtube: "wyM8cSv85hk"
-  subtitles: true
   bilibili: { id: BV1MPkbzHEbJ, label: 双语字幕 }
   figures:
     - { value: "11,000", label: "团队上个月合并的 PR" }
