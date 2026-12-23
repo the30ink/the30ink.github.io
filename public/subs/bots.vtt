@@ -1,0 +1,89 @@
+WEBVTT
+
+00:16:43.000 --> 00:16:46.200
+我喜欢你讲得比较宏观，毕竟不是人人都会……
+I like that you were sort of high level about it. Because not everyone is going to...
+
+00:16:46.200 --> 00:16:52.800
+说到 pstack，我在 X 上确实经常聊它。
+The thing about pstack is, I do talk a lot about it on X.
+
+00:16:53.200 --> 00:16:58.000
+但长远来看，我觉得这套技能会越缩越小，
+But I actually feel that in the long term that skill plugin's gonna shrink and shrink and shrink.
+
+00:16:58.000 --> 00:17:02.600
+有些我可能会直接删掉，因为模型越来越强。
+Maybe I'll even delete skills, because the models just get more capable.
+
+00:17:03.000 --> 00:17:08.400
+我们真正花时间的，是去读代码、琢磨架构，
+Where we've spent a lot of our time is actually reading some of the code and thinking about our architecture,
+
+00:17:08.400 --> 00:17:13.600
+这才是我们能跑这么快的原因。
+and that's kind of why we're able to move so fast.
+
+00:17:14.000 --> 00:17:20.000
+我当然喜欢 pstack，但你不是非用不可，模型只会越来越聪明。
+While I do like pstack, of course, you don't have to use it, and I think models will get smarter and smarter.
+
+00:17:20.000 --> 00:17:24.800
+不过真要用的话，里面有几个技能挺有意思。
+But if you do, there's some cool skills in there.
+
+00:17:24.800 --> 00:17:28.400
+我现在最喜欢的一个是新加的，叫 In Your Own Words。
+One of my favorite skills now is this one I added called In Your Own Words.
+
+00:17:28.400 --> 00:17:31.400
+它特别短，就一句话：
+It's a very, very short skill. It's, like, one sentence.
+
+00:17:31.600 --> 00:17:39.500
+让 Agent 用自己的话，把你刚才说的复述一遍。
+It tells the agent to just repeat what you said back to you, but in the agent's own words.
+
+00:17:39.500 --> 00:17:43.800
+Agent 现在很能干，默认就能写出很好的代码，
+Agents are getting so capable, and they can print out great code by default,
+
+00:17:43.800 --> 00:17:47.200
+所以瓶颈变成了意图。
+the bottleneck has really become intent.
+
+00:17:47.300 --> 00:17:51.400
+它真的听懂你的话了吗？它做的是你要的东西吗？
+Does the agent actually understand what you said, and is it building the right thing?
+
+00:17:51.400 --> 00:17:56.700
+所以我经常用这个技能问它：我说的你真懂了吗？
+So I use this skill a lot and say, "Did you actually understand what I said?"
+
+00:17:56.700 --> 00:18:00.400
+还有些时候，是我自己不知道该怎么说。
+Also sometimes I lack the vocabulary.
+
+00:18:00.400 --> 00:18:06.000
+我最近在做一个游戏，想配点音乐，可我完全不懂音乐。
+I was making a game recently, and I was trying to make some music, and I have no music background.
+
+00:18:06.000 --> 00:18:11.700
+我就用它来问：能不能先给我几段短样听听？
+So I use this skill a lot, like, "Hey, can you give me some short clips?"
+
+00:18:11.700 --> 00:18:16.200
+先用你自己的话说一遍，我好确认你做的是我想要的。
+Repeat things in your own words, so I can actually verify that you're doing the right thing that I want.
+
+00:18:16.300 --> 00:18:22.000
+关于编程 Agent，我觉得这是最被低估的一条建议。
+I think this is one of the most underrated tips that you can give people about coding agents.
+
+00:18:22.000 --> 00:18:28.800
+现在模型一跑就是几个小时、几天，动手前真该先跟它聊一聊。
+Now that models will go off and work for hours, days, you really wanna have a chat with it.
+
+00:18:28.800 --> 00:18:38.900
+它懂你要什么吗？最好的情况是，它帮你把想法理清楚，还点出你没想到的地方。
+Does it understand what you want? The best cases are where it helps you concretely understand your idea, understand things that you probably wouldn't have thought about.

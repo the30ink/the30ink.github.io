@@ -6,9 +6,10 @@ import { pad, watchLinks } from '../talks';
 interface Props {
   entry: Post;
 }
-const { data } = Astro.props.entry;
+const { data, id: entryId } = Astro.props.entry;
 const talk = data.talk!;
 const links = watchLinks(talk);
+const subs = talk.youtube && talk.subtitles ? `/subs/${entryId.split('/').pop()}.vtt` : undefined;
 ---
 
 <div class="ink-title article ink-talk not-content">
@@ -16,12 +17,13 @@ const links = watchLinks(talk);
   <h1 id="_top">{data.title}</h1>
   <p class="original" lang="en">{talk.original}</p>
 
-  <div class="player" data-youtube={talk.youtube}>
+  <div class="player" data-youtube={talk.youtube} data-subs={subs}>
     <a href={links[0].url} aria-label={`播放：${data.title}`}>
       <Image src={data.cover!} width={1600} alt="" loading="eager" />
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg></span>
     </a>
   </div>
+  {subs && <p class="subs" hidden><span class="zh"></span><span class="en" lang="en"></span></p>}
 
   <div class="ink-source">
     <span>{talk.show}</span>
@@ -44,13 +46,48 @@ const links = watchLinks(talk);
   const player = document.querySelector<HTMLElement>('.ink-talk .player');
   const id = player?.dataset.youtube;
   if (player && id) {
+    const subs = player.dataset.subs;
+    // YouTube can't take our subtitles, so they follow along under the player.
+    let timer = 0;
+    const follow = async (frame: HTMLIFrameElement) => {
+      clearInterval(timer);
+      const box = document.querySelector<HTMLElement>('.ink-talk .subs')!;
+      const [zh, en] = box.children;
+      const w = window as any;
+      const [vtt] = await Promise.all([
+        fetch(subs!).then((r) => r.text()),
+        w.YT?.Player ??
+          new Promise<void>((done) => {
+            w.onYouTubeIframeAPIReady = done;
+            const s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            document.head.append(s);
+          }),
+      ]);
+      if (!frame.isConnected) return;
+      const sec = (s: string) => s.split(':').reduce((a, n) => a * 60 + parseFloat(n), 0);
+      const cues = vtt.trim().split(/\n\n+/).slice(1).map((c) => {
+        const [time, ...text] = c.split('\n');
+        const [from, to] = time.split(' --> ').map(sec);
+        return { from, to, text };
+      });
+      const yt = new w.YT.Player(frame);
+      box.hidden = false;
+      timer = window.setInterval(() => {
+        const now = yt.getCurrentTime?.() ?? 0;
+        const cue = cues.find((c) => c.from <= now && now < c.to);
+        zh.textContent = cue?.text[0] ?? '';
+        en.textContent = cue?.text[1] ?? '';
+      }, 200);
+    };
     const play = (t = 0) => {
       const frame = document.createElement('iframe');
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${t}`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${t}${subs ? `&enablejsapi=1&origin=${location.origin}` : ''}`;
       frame.title = document.querySelector('h1')!.textContent!;
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       player.replaceChildren(frame);
+      if (subs) follow(frame);
     };
     const plain = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey);
     player.querySelector('a')!.addEventListener('click', (e) => {
