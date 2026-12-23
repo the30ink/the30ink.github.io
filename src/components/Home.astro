@@ -1,7 +1,8 @@
 ---
 import { getPosts, isoDate, sectionOf, sections, type Post } from '../sections';
 
-const posts = await getPosts();
+// 土豆姐 has its own page; its episodes would fill the whole list here.
+const posts = (await getPosts()).filter((p) => !p.data.talk);
 const lead = posts.find((p) => p.data.featured) ?? posts[0];
 const recent = posts.filter((p) => p !== lead).slice(0, 6);
 const label = (p: Post) => sectionOf(p.id)!.name + (p.data.bilingual ? ' · 中英对照' : '');

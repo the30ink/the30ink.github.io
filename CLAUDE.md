@@ -91,7 +91,8 @@ Minimal and quiet. Keep to the existing system in `custom.css`:
 - One accent color only: 石青 `#2E6A86` (light) / `#6FA6C0` (dark). No new colors in the interface.
 - Noto Serif SC with Newsreader for Latin (`--ink-display`) for headings only. English originals use Newsreader (`--ink-latin`). Chinese body text uses the system sans stack.
 - The logo is the wordmark *the***30***ink* in Newsreader. No drop, no symbol.
-- Covers are one warm illustrated scene per article, drawn from what the article says: cream, apricot, ochre, terracotta, brick and plum, with one small touch of 石青, paper grain and a tiny figure. No text in them.
+- 土豆姐 covers are the videos' own thumbnails, 16:9, in `src/assets/poteto/<slug>.jpg`. The owner asked for these instead of drawings. Episodes are numbered by release date (01 is the oldest) and listed newest first.
+- Other covers are one warm illustrated scene per article, drawn from what the article says: cream, apricot, ochre, terracotta, brick and plum, with one small touch of 石青, paper grain and a tiny figure. No text in them.
 - No contents list (“本页内容”) on any page; it's off in `astro.config.mjs`. The owner finds it cluttered.
 - No boxed cards, shadows, gradients or decorative icons. Structure with whitespace and thin rules.
 - Check both light and dark themes and a ~390px mobile width after visual changes.

@@ -313,7 +313,7 @@ a.ink-cover:hover img {
 
 .ink-sections {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 28px 40px;
   margin-top: clamp(64px, 8vw, 104px);
 }
@@ -536,6 +536,261 @@ a.ink-cover:hover img {
   margin-inline: auto;
 }
 
+/* ---------- 土豆姐 ---------- */
+
+.ink-title .links {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.ink-title .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ink-talks :is(h2, h3) {
+  font-family: var(--ink-display);
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.ink-talks a,
+.ink-near a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ink-talks .ink-meta a {
+  color: var(--sl-color-accent);
+}
+
+.ink-talks article a:hover :is(h2, h3) {
+  color: var(--sl-color-accent);
+}
+
+/* Covers are the videos' own thumbnails, 16:9 and never cropped. */
+.ink-talks .ink-cover {
+  aspect-ratio: 16 / 9;
+}
+
+.ink-talks .latest {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px 56px;
+  align-items: center;
+}
+
+.ink-talks .latest .ink-meta {
+  align-items: baseline;
+}
+
+.ink-talks .latest h2 {
+  margin-top: 8px;
+  font-size: clamp(27px, 2.9vw, 37px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.ink-talks .latest .original {
+  margin-top: 6px;
+  font-size: clamp(18px, 2vw, 23px);
+}
+
+.ink-talks .desc {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  text-wrap: pretty;
+}
+
+.ink-talks .latest .desc {
+  margin-top: 16px;
+}
+
+.ink-talks .latest .desc + .ink-meta {
+  margin-top: 12px;
+}
+
+.ink-talks section {
+  margin-top: clamp(48px, 5.5vw, 72px);
+}
+
+.ink-talks .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 40px;
+}
+
+.ink-talks .grid a > .ink-meta {
+  align-items: baseline;
+  gap: 0 14px;
+  margin-top: 14px;
+}
+
+.ink-talks .no {
+  font-family: var(--ink-latin);
+  font-size: 22px;
+  color: var(--sl-color-white);
+}
+
+.ink-talks .grid h2 {
+  margin-top: 2px;
+  font-size: 23px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.ink-talks .grid .desc {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.ink-talks .grid .desc + .ink-meta {
+  margin-top: 8px;
+}
+
+.ink-talks .grid .desc + .ink-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.ink-talks .grid .desc + .ink-meta span {
+  align-self: center;
+}
+
+/* One episode */
+
+.ink-talk .player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 36px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.ink-talk .player :is(img, iframe) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.ink-talk .play {
+  position: absolute;
+  inset-inline-start: clamp(16px, 3vw, 36px);
+  bottom: clamp(16px, 3vw, 36px);
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 7vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fcfcfb;
+  color: #1b2128;
+  transition: color 0.2s ease;
+}
+
+.ink-talk .player a:hover .play {
+  color: #2e6a86;
+}
+
+.ink-talk .watch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-inline-start: auto;
+}
+
+.ink-talk .watch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sl-color-accent);
+  text-underline-offset: 5px;
+}
+
+.ink-talk .gist {
+  max-width: 36em;
+  margin: 40px 0 0;
+  font-family: var(--ink-display);
+  font-weight: 600;
+  font-size: clamp(20px, 2.1vw, 26px);
+  line-height: 1.8;
+  color: var(--sl-color-white);
+  text-wrap: pretty;
+}
+
+.ink-talk .figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin: 48px 0 0;
+}
+
+.ink-talk .figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.ink-talk .figures dd {
+  margin: 0;
+  font-family: var(--ink-display);
+  font-weight: 600;
+  font-size: clamp(27px, 4.4vw, 52px);
+  line-height: 1.3;
+  color: var(--sl-color-white);
+}
+
+.ink-talk .figures dt {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--sl-color-gray-3);
+}
+
+.ink-near {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin-top: 72px !important;
+  padding-top: 22px;
+  border-top: 1px solid var(--sl-color-gray-5);
+}
+
+.ink-near a {
+  font-family: var(--ink-display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--sl-color-white);
+}
+
+.ink-near a:hover {
+  color: var(--sl-color-accent);
+}
+
+.ink-near .next {
+  grid-column: 2;
+  text-align: end;
+}
+
+.ink-near span {
+  display: block;
+  font-family: var(--sl-font);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--sl-color-gray-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-talk .play {
+    transition: none;
+  }
+}
+
 /* ---------- Bilingual ----------
  * Each English block, in <div lang="en">, is followed by its Chinese translation.
  * One column: the pair sits close together, the translation in gray.
@@ -675,6 +930,8 @@ a.ink-cover:hover img {
   }
 
   .ink-lead .text,
+  .ink-talks .latest,
+  .ink-talks .grid,
   .ink-grid,
   .ink-grid.two {
     grid-template-columns: minmax(0, 1fr);
@@ -693,5 +950,14 @@ a.ink-cover:hover img {
 
   .ink-list article.first {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ink-talk .figures {
+    gap: 24px 16px;
+  }
+
+  .ink-talk .watch {
+    width: 100%;
+    margin-inline-start: 0;
   }
 }
