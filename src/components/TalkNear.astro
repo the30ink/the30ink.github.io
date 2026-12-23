@@ -1,0 +1,16 @@
+---
+import { getPosts, type Post } from '../sections';
+import { pad } from '../talks';
+
+interface Props {
+  entry: Post;
+}
+const { no } = Astro.props.entry.data.talk!;
+const all = await getPosts('poteto');
+const [prev, next] = [no - 1, no + 1].map((n) => all.find((p) => p.data.talk!.no === n));
+---
+
+<nav class="ink-near" aria-label="上一期和下一期">
+  {prev && <a href={`/${prev.id}/`}><span>上一期 {pad(no - 1)}</span>{prev.data.title}</a>}
+  {next && <a class="next" href={`/${next.id}/`}><span>下一期 {pad(no + 1)}</span>{next.data.title}</a>}
+</nav>

@@ -42,10 +42,6 @@ export const collections = {
               // The large one at the top of the section page.
               start: z.string().optional(),
               figures: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
-              notes: z.array(z.object({ t: z.string(), title: z.string(), text: z.string() })).default([]),
-              quote: z.object({ t: z.string(), en: z.string(), zh: z.string() }).optional(),
-              prompt: z.string().optional(),
-              sources: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
             })
             .optional(),
         }),

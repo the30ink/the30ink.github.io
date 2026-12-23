@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { getPosts, isoDate, type Post } from '../sections';
-import { pad, seconds, watchLinks } from '../talks';
+import { isoDate, type Post } from '../sections';
+import { pad, watchLinks } from '../talks';
 
 interface Props {
   entry: Post;
@@ -9,10 +9,6 @@ interface Props {
 const { data } = Astro.props.entry;
 const talk = data.talk!;
 const links = watchLinks(talk);
-const at = (t: string) => (talk.youtube ? `https://www.youtube.com/watch?v=${talk.youtube}&t=${seconds(t)}s` : talk.x);
-const all = await getPosts('poteto');
-const near = (step: number) => all.find((p) => p.data.talk!.no === talk.no + step);
-const [prev, next] = [near(-1), near(1)];
 ---
 
 <div class="ink-title article ink-talk not-content">
@@ -41,46 +37,6 @@ const [prev, next] = [near(-1), near(1)];
       {talk.figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
     </dl>
   )}
-
-  {talk.notes.length > 0 && (
-    <section>
-      <h2>跟着时间轴看</h2>
-      <ol class="notes">
-        {talk.notes.map((n) => (
-          <li>
-            <a href={at(n.t)} data-t={seconds(n.t)} aria-label={`从 ${n.t} 开始播放`}>{n.t}</a>
-            <div><h3>{n.title}</h3><p>{n.text}</p></div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )}
-
-  {talk.quote && (
-    <blockquote>
-      <p lang="en">{talk.quote.en}</p>
-      <p>{talk.quote.zh}</p>
-      <a href={at(talk.quote.t)} data-t={seconds(talk.quote.t)} aria-label={`从 ${talk.quote.t} 开始播放`}>{talk.quote.t}</a>
-    </blockquote>
-  )}
-
-  {talk.prompt && (
-    <section class="prompt">
-      <h2>拿去用的提示词</h2>
-      <p class="note">按这期的思路写的，不是她的原话。</p>
-      <pre>{talk.prompt}</pre>
-      <button type="button" hidden>复制</button>
-    </section>
-  )}
-
-  {talk.sources.length > 0 && (
-    <p class="refs">汇总依据：{talk.sources.map((s) => <a href={s.url}>{s.name} ↗</a>)}</p>
-  )}
-
-  <nav class="near" aria-label="上一期和下一期">
-    {prev && <a href={`/${prev.id}/`}><span>上一期 {pad(talk.no - 1)}</span>{prev.data.title}</a>}
-    {next && <a class="next" href={`/${next.id}/`}><span>下一期 {pad(talk.no + 1)}</span>{next.data.title}</a>}
-  </nav>
 </div>
 
 <script>
@@ -102,22 +58,14 @@ const [prev, next] = [near(-1), near(1)];
       e.preventDefault();
       play();
     });
-    document.querySelectorAll<HTMLElement>('.ink-talk [data-t]').forEach((a) =>
+    // Times in the text are plain links to the video at that second; here they play in place.
+    document.querySelectorAll<HTMLAnchorElement>(`.sl-markdown-content a[href*="${id}&t="]`).forEach((a) =>
       a.addEventListener('click', (e) => {
         if (!plain(e)) return;
         e.preventDefault();
-        play(Number(a.dataset.t));
+        play(parseInt(new URL(a.href).searchParams.get('t')!));
         player.scrollIntoView({ block: 'center' });
       }),
     );
-  }
-  const copy = document.querySelector<HTMLButtonElement>('.ink-talk .prompt button');
-  if (copy && navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(document.querySelector('.ink-talk .prompt pre')!.textContent!);
-      copy.textContent = '已复制';
-      setTimeout(() => (copy.textContent = '复制'), 1600);
-    });
   }
 </script>

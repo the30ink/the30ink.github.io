@@ -1,7 +1,9 @@
 ---
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import TalkNear from './TalkNear.astro';
 
-const { source, date, bilingual, talk } = Astro.locals.starlightRoute.entry.data;
+const { entry } = Astro.locals.starlightRoute;
+const { source, date, bilingual, talk } = entry.data;
 ---
 
 {date && !talk && (
@@ -16,6 +18,7 @@ const { source, date, bilingual, talk } = Astro.locals.starlightRoute.entry.data
     )}
   </div>
 )}
+{talk && <TalkNear entry={entry} />}
 <footer class="ink-footer">
   <span class="tagline">读过的、做过的、想过的。</span>
   <a href="https://github.com/the30ink">GitHub</a>
