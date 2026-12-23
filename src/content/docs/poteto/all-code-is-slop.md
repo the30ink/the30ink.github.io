@@ -2,16 +2,15 @@
 title: "所有代码都是垃圾（我写的除外）"
 description: "团队一个月合并一万多个 PR，大多不用人逐行细看。办法是把每次纠正都变成一条自动检查，再让 AI 拿出录屏和截图，证明自己真的改好了。"
 date: 2026-11-14
-cover: ../../../assets/poteto/04.jpg
+cover: ../../../assets/poteto/all-code-is-slop.jpg
 talk:
-  no: 4
+  no: 8
   kind: 演讲
   show: "AI Engineer Code Summit"
   original: "All Code Is Slop (Except Mine)"
   duration: "17:31"
   youtube: "O_zcc6Xl12g"
   bilibili: { id: BV1qtWC6jE2e, label: 中英字幕 }
-  start: 时间不多就先看这期，18 分钟讲完整套方法
   figures:
     - { value: "10,926", label: 团队 10 月合并的 PR }
     - { value: "约 0.5%", label: 合并后又被撤回的比例 }
@@ -120,7 +119,7 @@ Grok Bot 团队 10 月合并了 10,926 个 PR，6 月时还只有 809 个。这�
 ## 听的时候留个心眼
 
 - 数字都是她和团队自己报的，没有第三方核实。
-- PR 多不等于功能多。她在[第 02 期](/poteto/bots/)里说过，这一万多个 PR 里，新功能不到两成。
+- PR 多不等于功能多。她在[第 10 期](/poteto/bots/)里说过，这一万多个 PR 里，新功能不到两成。
 - 0.5% 只算被撤回的 PR。合并后发现问题、再用另一个 PR 修好的，不在里面。
 - Dune 这些限制是为一个桌面应用定的。值得学的是“把纠正变成检查”，不一定要照搬禁用清单。
 

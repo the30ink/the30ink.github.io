@@ -26,6 +26,8 @@ export const collections = {
               date: z.coerce.date(),
             })
             .optional(),
+          // Links under the title of a section page.
+          links: z.array(z.object({ name: z.string(), url: z.string().url() })).optional(),
           // One talk, podcast or interview in 土豆姐. Rendered by Talk.astro.
           talk: z
             .object({
@@ -39,8 +41,6 @@ export const collections = {
               x: z.string().url().optional(),
               // Mirror with Chinese subtitles or dubbing.
               bilibili: z.object({ id: z.string(), label: z.string() }).optional(),
-              // The large one at the top of the section page.
-              start: z.string().optional(),
               figures: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
             })
             .optional(),

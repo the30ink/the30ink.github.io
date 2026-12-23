@@ -5,7 +5,7 @@ export const sections = [
   { dir: 'papers', name: '论文', desc: '解决什么问题、怎么做的、对我有什么用' },
   { dir: 'practice', name: '实践', desc: '动手做过的事情，结果和踩过的坑' },
   { dir: 'reposts', name: '转载', desc: '别人写的好文章，附原文链接' },
-  { dir: 'poteto', name: '土豆姐', desc: 'Lauren Tan 的演讲、播客和访谈，每期一篇深度总结' },
+  { dir: 'poteto', name: '土豆姐', desc: 'Lauren Tan 的演讲、播客和访谈' },
 ];
 
 export type Post = CollectionEntry<'docs'>;

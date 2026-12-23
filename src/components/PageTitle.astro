@@ -17,6 +17,7 @@ const modes = [
   <div class="ink-title">
     <h1 id="_top">{title}</h1>
     {description && <p class="desc">{description}</p>}
+    {entry.data.links && <p class="ink-meta links">{entry.data.links.map((l) => <a href={l.url}>{l.name} ↗</a>)}</p>}
   </div>
 ) : (
   <div class="ink-title article">

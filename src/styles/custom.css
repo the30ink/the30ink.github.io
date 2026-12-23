@@ -538,6 +538,17 @@ a.ink-cover:hover img {
 
 /* ---------- 土豆姐 ---------- */
 
+.ink-title .links {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.ink-title .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .ink-talks :is(h2, h3) {
   font-family: var(--ink-display);
   font-weight: 600;
@@ -563,21 +574,25 @@ a.ink-cover:hover img {
   aspect-ratio: 16 / 9;
 }
 
-.ink-talks .start {
+.ink-talks .latest {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 24px 56px;
   align-items: center;
 }
 
-.ink-talks .start h2 {
+.ink-talks .latest .ink-meta {
+  align-items: baseline;
+}
+
+.ink-talks .latest h2 {
   margin-top: 8px;
   font-size: clamp(27px, 2.9vw, 37px);
   line-height: 1.35;
   text-wrap: balance;
 }
 
-.ink-talks .start .original {
+.ink-talks .latest .original {
   margin-top: 6px;
   font-size: clamp(18px, 2vw, 23px);
 }
@@ -588,22 +603,16 @@ a.ink-cover:hover img {
   text-wrap: pretty;
 }
 
-.ink-talks .start .desc {
+.ink-talks .latest .desc {
   margin-top: 16px;
 }
 
-.ink-talks .start .desc + .ink-meta {
+.ink-talks .latest .desc + .ink-meta {
   margin-top: 12px;
 }
 
 .ink-talks section {
-  margin-top: clamp(64px, 8vw, 104px);
-}
-
-.ink-talks section > h2 {
-  margin-bottom: 24px;
-  font-size: 30px;
-  line-height: 1.4;
+  margin-top: clamp(48px, 5.5vw, 72px);
 }
 
 .ink-talks .grid {
@@ -618,13 +627,13 @@ a.ink-cover:hover img {
   margin-top: 14px;
 }
 
-.ink-talks .grid .no {
+.ink-talks .no {
   font-family: var(--ink-latin);
   font-size: 22px;
   color: var(--sl-color-white);
 }
 
-.ink-talks .grid h3 {
+.ink-talks .grid h2 {
   margin-top: 2px;
   font-size: 23px;
   line-height: 1.45;
@@ -921,7 +930,7 @@ a.ink-cover:hover img {
   }
 
   .ink-lead .text,
-  .ink-talks .start,
+  .ink-talks .latest,
   .ink-talks .grid,
   .ink-grid,
   .ink-grid.two {

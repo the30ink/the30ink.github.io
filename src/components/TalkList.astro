@@ -3,44 +3,41 @@ import { Image } from 'astro:assets';
 import { getPosts, isoDate } from '../sections';
 import { pad, watchLinks } from '../talks';
 
-const talks = (await getPosts('poteto')).sort((a, b) => a.data.talk!.no - b.data.talk!.no);
-const start = talks.find((p) => p.data.talk!.start) ?? talks[0];
-const rest = talks.filter((p) => p !== start);
+// Newest first; the latest one is shown large.
+const [latest, ...rest] = (await getPosts('poteto')).sort((a, b) => b.data.talk!.no - a.data.talk!.no);
 ---
 
 <div class="ink-talks not-content">
-  <article class="start">
-    <a class="ink-cover" href={`/${start.id}/`} tabindex="-1" aria-hidden="true">
-      <Image src={start.data.cover!} width={1600} alt="" loading="eager" />
+  <article class="latest">
+    <a class="ink-cover" href={`/${latest.id}/`} tabindex="-1" aria-hidden="true">
+      <Image src={latest.data.cover!} width={1600} alt="" loading="eager" />
     </a>
     <div class="text">
       <div>
-        <p class="ink-meta"><span>{start.data.talk!.start}</span></p>
-        <a href={`/${start.id}/`}>
-          <h2>{start.data.title}</h2>
-          <span class="original" lang="en">{start.data.talk!.original}</span>
+        <p class="ink-meta"><span class="no">{pad(latest.data.talk!.no)}</span><span>{latest.data.talk!.show}</span><time datetime={isoDate(latest.data.date!)}>{isoDate(latest.data.date!)}</time></p>
+        <a href={`/${latest.id}/`}>
+          <h2>{latest.data.title}</h2>
+          <span class="original" lang="en">{latest.data.talk!.original}</span>
         </a>
       </div>
       <div>
-        <p class="desc">{start.data.description}</p>
+        <p class="desc">{latest.data.description}</p>
         <p class="ink-meta">
-          <span>{start.data.talk!.show}</span>
-          <span>{start.data.talk!.duration}</span>
-          {watchLinks(start.data.talk!).map((l) => <a href={l.url}>{l.name} ↗</a>)}
+          <span>{latest.data.talk!.kind} {latest.data.talk!.duration}</span>
+          {watchLinks(latest.data.talk!).map((l) => <a href={l.url}>{l.name} ↗</a>)}
         </p>
       </div>
     </div>
   </article>
 
   <section>
-    <h2>其余九期</h2>
     <div class="grid">
       {rest.map(({ id, data }) => (
         <article>
           <a href={`/${id}/`}>
             <span class="ink-cover"><Image src={data.cover!} width={800} alt="" /></span>
             <p class="ink-meta"><span class="no">{pad(data.talk!.no)}</span><span>{data.talk!.show}</span><time datetime={isoDate(data.date!)}>{isoDate(data.date!)}</time></p>
-            <h3>{data.title}</h3>
+            <h2>{data.title}</h2>
           </a>
           <p class="desc">{data.description}</p>
           <p class="ink-meta">
