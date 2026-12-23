@@ -1,10 +1,10 @@
 ---
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
 
-const { source, date, bilingual } = Astro.locals.starlightRoute.entry.data;
+const { source, date, bilingual, talk } = Astro.locals.starlightRoute.entry.data;
 ---
 
-{date && (
+{date && !talk && (
   <div class="ink-end">
     {source ? (
       <p>

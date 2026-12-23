@@ -1,5 +1,6 @@
 ---
 import { isoDate, sectionOf } from '../sections';
+import Talk from './Talk.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 const { title, description, date, cover, source, bilingual } = entry.data;
@@ -12,7 +13,7 @@ const modes = [
 ];
 ---
 
-{isHome ? null : !date ? (
+{isHome ? null : entry.data.talk ? <Talk entry={entry} /> : !date ? (
   <div class="ink-title">
     <h1 id="_top">{title}</h1>
     {description && <p class="desc">{description}</p>}

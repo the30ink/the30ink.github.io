@@ -26,6 +26,28 @@ export const collections = {
               date: z.coerce.date(),
             })
             .optional(),
+          // One talk, podcast or interview in 土豆姐. Rendered by Talk.astro.
+          talk: z
+            .object({
+              no: z.number(),
+              kind: z.string(),
+              show: z.string(),
+              original: z.string(),
+              duration: z.string(),
+              // The recording: a YouTube video id, or the X post it was published in.
+              youtube: z.string().optional(),
+              x: z.string().url().optional(),
+              // Mirror with Chinese subtitles or dubbing.
+              bilibili: z.object({ id: z.string(), label: z.string() }).optional(),
+              // The large one at the top of the section page.
+              start: z.string().optional(),
+              figures: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+              notes: z.array(z.object({ t: z.string(), title: z.string(), text: z.string() })).default([]),
+              quote: z.object({ t: z.string(), en: z.string(), zh: z.string() }).optional(),
+              prompt: z.string().optional(),
+              sources: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
+            })
+            .optional(),
         }),
     }),
   }),

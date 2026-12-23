@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { getPosts, isoDate } from '../sections';
+import { pad, watchLinks } from '../talks';
+
+const talks = (await getPosts('poteto')).sort((a, b) => a.data.talk!.no - b.data.talk!.no);
+const start = talks.find((p) => p.data.talk!.start) ?? talks[0];
+const rest = talks.filter((p) => p !== start);
+const byNo = new Map(talks.map((p) => [p.data.talk!.no, p]));
+
+// What she comes back to across the episodes, and where.
+const threads = [
+  { title: '先教会它验证', text: '让 AI 自己跑应用、截图、抓性能数据。做不到这一步，人就一直是瓶颈。', in: [4, 6, 8, 9] },
+  { title: '纠正一次，就加一条检查', text: '同样的话不说第二遍，写成 lint、测试或框架限制，让它想错都难。', in: [4, 6, 9] },
+  { title: '瓶颈换成了说清意图', text: '代码已经写得够好，难的是讲明白要解决什么问题。', in: [2, 6] },
+  { title: '信任一级一级给', text: '先只读，再做完一件事，最后才负责一整块工作。', in: [5, 7] },
+];
+---
+
+<div class="ink-talks not-content">
+  <article class="start">
+    <a class="ink-cover wide" href={`/${start.id}/`} tabindex="-1" aria-hidden="true">
+      <Image src={start.data.cover!} width={1600} alt="" loading="eager" />
+    </a>
+    <div class="text">
+      <div>
+        <p class="ink-meta"><span>{start.data.talk!.start}</span></p>
+        <a href={`/${start.id}/`}>
+          <h2>{start.data.title}</h2>
+          <span class="original" lang="en">{start.data.talk!.original}</span>
+        </a>
+      </div>
+      <div>
+        <p class="desc">{start.data.description}</p>
+        <p class="ink-meta">
+          <span>{start.data.talk!.show}</span>
+          <span>{start.data.talk!.duration}</span>
+          {watchLinks(start.data.talk!).map((l) => <a href={l.url}>{l.name} ↗</a>)}
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <section class="threads">
+    <h2>十期听下来，她反复在讲四件事</h2>
+    <ol>
+      {threads.map((t) => (
+        <li>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+          <p class="ink-meta">{t.in.map((n) => <a href={`/${byNo.get(n)!.id}/`} aria-label={`第 ${n} 期：${byNo.get(n)!.data.title}`}>{pad(n)}</a>)}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h2>其余九期</h2>
+    <div class="grid">
+      {rest.map(({ id, data }) => (
+        <article>
+          <a href={`/${id}/`}>
+            <span class="ink-cover"><Image src={data.cover!} width={800} alt="" /></span>
+            <p class="ink-meta"><span class="no">{pad(data.talk!.no)}</span><span>{data.talk!.show}</span><time datetime={isoDate(data.date!)}>{isoDate(data.date!)}</time></p>
+            <h3>{data.title}</h3>
+          </a>
+          <p class="desc">{data.description}</p>
+          <p class="ink-meta">
+            <span>{data.talk!.kind} {data.talk!.duration}</span>
+            {watchLinks(data.talk!).map((l) => <a href={l.url}>{l.name} ↗</a>)}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>
