@@ -13,7 +13,7 @@ for k in ('bilingual: true', 'url:', 'author:', 'title:', 'cover:'):
     if k not in fm: bad.append(f'frontmatter lacks {k}')
 body = re.sub(r'```.*?```', 'CODE', body, flags=re.S)
 parts = re.split(r'<div lang="en">\n\n(.*?)\n\n</div>', body, flags=re.S)
-alone = lambda b: b.startswith('![') or b in ('CODE', '---')
+alone = lambda b: b.startswith(('![', '<video ')) or b in ('CODE', '---')
 links = lambda t: sorted(re.findall(r'\]\(<?([^)>\s]+)>?\)', t))
 items = lambda t: len(re.findall(r'^\s*(?:-|\d+\.) ', t, re.M))
 if any(not alone(b) for b in parts[0].split('\n\n') if b.strip()): bad.append('text before the first English block')
@@ -23,7 +23,7 @@ for en, after in zip(parts[1::2], parts[2::2]):
     if not bl or alone(bl[0]): bad.append(f'no translation: {at}'); continue
     zh, rest = bl[0], bl[1:]
     if 'TODO' in zh: continue
-    if not re.search(r'[\u4e00-\u9fff]', zh) and re.search(r'[a-z]{3}', en): bad.append(f'translation has no Chinese: {at}')
+    if not re.search(r'[\u4e00-\u9fff]', zh) and re.search(r'[a-z]{3}', re.sub(r'<?https?://\S+|\S+/\S+', '', en)): bad.append(f'translation has no Chinese: {at}')
     if links(en) != links(zh): bad.append(f'links differ: {at}')
     if items(en) != items(zh): bad.append(f'list items differ: {at}')
     if re.search(r'\*\*[^*\n]*[。：，；！？”）]\*\*[\u4e00-\u9fff]', zh): bad.append(f'bold will not render, move the punctuation outside **: {at}')
