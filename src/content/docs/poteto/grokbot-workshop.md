@@ -10,7 +10,6 @@ talk:
   original: "Lauren Tan XAi Grokbot"
   duration: "59:41"
   youtube: "Cmoh-yR-usA"
-  bilibili: { id: BV1LcWB68E2E, label: 中英字幕 }
   figures:
     - { value: "5 个月", label: "从盯着一个，到自动合并" }
     - { value: "约 1,000", label: "她前一个月合并的 PR" }
