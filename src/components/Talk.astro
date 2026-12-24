@@ -67,12 +67,14 @@ const links = watchLinks(talk);
       );
     const plain = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey);
 
-    if (youtube) {
+    if (youtube || bilibili) {
       slot.querySelector('a')!.addEventListener('click', (e) => {
         if (!plain(e)) return;
         e.preventDefault();
         play();
       });
+    }
+    if (youtube) {
       // Times in the text are plain links to the video at that second; here they play in place.
       document.querySelectorAll<HTMLAnchorElement>(`.sl-markdown-content a[href*="${youtube}&t="]`).forEach((a) =>
         a.addEventListener('click', (e) => {
