@@ -2,6 +2,10 @@
 title: 我现在这样用 Claude Code：12 条技巧
 date: 2026-12-24
 cover: ../../../assets/covers/how-boris-uses-claude-code.webp
+poster:
+  wide: ../../../assets/how-boris-uses-claude-code/poster-wide.webp
+  tall: ../../../assets/how-boris-uses-claude-code/poster-tall.webp
+  alt: "12 条技巧汇总。1. 95% 的工作在 Projects 里做：同时推进几个 Project，布置大任务，由 Claude 调度子代理，需要帮助时再来找你；2. 所有东西都放在云端跑：做一点配置，Claude 就能无人值守地跑上几小时、几天、几周；3. 做什么都用 auto mode：用第二个 Claude 判断命令该不该放行。拦错了，运行 /permissions；4. 让 Claude 能检查自己的工作：创建一个名为 verify 的 skill，让它端到端地测试；5. 大量使用 routines：删死代码、修不稳定的测试、更新文档，都让它按计划定时做；6. 说想要什么，别规定太细：像对同事说话那样，给一个高层次的提示就行；7. 把工具和 MCP 交给 Claude：它看到的上下文和你一样，判断才会准；8. 把原则写进代码库：PRODUCT.md、DESIGN.md、SECURITY.md，让模型按你们的方式做事；9. 代码审查和批准自动化：审查、修测试、处理意见、批准 PR，大部分由 Claude 完成；10. 用 Claude 优化一切：给出明确的目标数字，让它不断迭代和测试，直到达标；11. 让 Claude 做讲解视频：用可交互的 artifact 和视频，从高层次上理解代码；12. 让它做你觉得太难的事：把想让它做的事再放大一号。现在做不到，过一两个月再试"
 bilingual: true
 source:
   title: This is how I use Claude Code today

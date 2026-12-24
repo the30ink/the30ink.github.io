@@ -433,6 +433,14 @@ a.ink-cover:hover img {
   margin-top: 36px;
 }
 
+.ink-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 36px;
+  border-radius: 2px;
+}
+
 .ink-title.article > .desc {
   margin-top: 28px;
   font-size: 18px;
