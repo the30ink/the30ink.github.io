@@ -679,17 +679,11 @@ a.ink-cover:hover img {
   object-fit: cover;
 }
 
-.ink-talk :is(.stage, .frame) {
-  position: absolute;
-  inset: 0;
-}
-
 /* An embedded X post sets its own height. */
 .ink-talk .player.posted {
   aspect-ratio: auto;
 }
 
-.ink-talk .posted :is(.stage, .frame),
 .ink-talk .posted iframe {
   position: static;
 }
@@ -702,48 +696,30 @@ a.ink-cover:hover img {
   opacity: 0.5;
 }
 
-.ink-talk .leave {
-  display: none;
-}
-
-.ink-talk .stage.immersive {
-  position: fixed;
+/* Immersive: the page goes dark around the player. */
+.ink-talk .player.lit {
   z-index: 100;
-  background: #0b0e11;
+  overflow: visible;
 }
 
-.ink-talk .immersive .frame {
+.ink-talk .lit::before {
+  content: '';
+  position: fixed;
   inset: 0;
-  width: min(100vw, (100dvh - 128px) * 16 / 9);
-  height: auto;
-  aspect-ratio: 16 / 9;
-  margin: auto;
+  z-index: -1;
+  background: rgb(8 10 12 / 94%);
+  animation: ink-dim 0.3s ease;
 }
 
-.ink-talk .immersive .leave {
-  position: absolute;
-  top: max(10px, env(safe-area-inset-top));
-  inset-inline-end: max(12px, env(safe-area-inset-right));
-  display: block;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
+.ink-talk .lit ~ .ink-source .immerse {
+  position: relative;
+  z-index: 101;
   color: #b9c0c6;
-  font: inherit;
-  font-size: 15px;
-  cursor: pointer;
 }
 
-.ink-talk .immersive .leave:hover {
-  color: #fff;
-}
-
-/* A phone on its side: keep the button beside the video, not above it. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .ink-talk .immersive .frame {
-    width: min(100vw - 144px, 100dvh * 16 / 9);
+@keyframes ink-dim {
+  from {
+    opacity: 0;
   }
 }
 
@@ -867,6 +843,10 @@ a.ink-cover:hover img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ink-talk .lit::before {
+    animation: none;
+  }
+
   .ink-talk .play {
     transition: none;
   }

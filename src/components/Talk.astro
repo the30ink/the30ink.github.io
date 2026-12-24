@@ -17,15 +17,10 @@ const links = watchLinks(talk);
   <p class="original" lang="en">{talk.original}</p>
 
   <div class="player" data-youtube={talk.youtube} data-post={talk.x?.split('/').pop()}>
-    <div class="stage">
-      <div class="frame">
-        <a href={links[0].url} aria-label={`播放：${data.title}`}>
-          <Image src={data.cover!} width={1600} alt="" loading="eager" />
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg></span>
-        </a>
-      </div>
-      <button class="leave" type="button">退出</button>
-    </div>
+    <a href={links[0].url} aria-label={`播放：${data.title}`}>
+      <Image src={data.cover!} width={1600} alt="" loading="eager" />
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg></span>
+    </a>
   </div>
 
   <div class="ink-source">
@@ -49,15 +44,13 @@ const links = watchLinks(talk);
   const player = document.querySelector<HTMLElement>('.ink-talk .player');
   if (player) {
     const { youtube, post } = player.dataset;
-    const stage = player.querySelector<HTMLElement>('.stage')!;
-    const slot = stage.querySelector<HTMLElement>('.frame')!;
     const play = (t = 0) => {
       const frame = document.createElement('iframe');
       frame.src = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&start=${t}`;
       frame.title = document.querySelector('h1')!.textContent!;
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      slot.replaceChildren(frame);
+      player.replaceChildren(frame);
     };
     // X only embeds whole posts, at most 550px wide. If it's blocked or slow, the link opens X as usual.
     const playPost = async () => {
@@ -72,7 +65,7 @@ const links = watchLinks(talk);
         });
       const card = document.createElement('div');
       card.className = 'post';
-      slot.append(card);
+      player.append(card);
       const shown = await w.twttr.widgets.createTweet(post, card, {
         align: 'center',
         conversation: 'none',
@@ -86,7 +79,7 @@ const links = watchLinks(talk);
     };
     const plain = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey);
 
-    const link = slot.querySelector('a')!;
+    const link = player.querySelector('a')!;
     link.addEventListener('click', (e) => {
       if (!plain(e)) return;
       e.preventDefault();
@@ -108,38 +101,22 @@ const links = watchLinks(talk);
       );
     }
 
-    // Immersive: the stage fills the screen. The iframe never moves in the DOM, so playback carries on.
+    // Immersive: the player stays where it is and everything around it goes dark.
     const immerse = document.querySelector<HTMLButtonElement>('.ink-talk .immerse')!;
-    const leave = stage.querySelector<HTMLButtonElement>('.leave')!;
-    let hidden: Element[] = [];
-    const exit = () => {
-      if (!stage.classList.contains('immersive')) return;
-      stage.classList.remove('immersive');
-      document.documentElement.style.overflow = '';
-      hidden.forEach((el) => el.removeAttribute('inert'));
-      hidden = [];
-      if (document.fullscreenElement) document.exitFullscreen();
-      immerse.focus({ preventScroll: true });
+    const dim = (on: boolean) => {
+      player.classList.toggle('lit', on);
+      immerse.textContent = on ? '退出沉浸' : '沉浸播放';
     };
-    if (youtube) {
-      immerse.hidden = false;
-      immerse.addEventListener('click', () => {
-        if (!slot.querySelector('iframe')) play();
-        stage.classList.add('immersive');
-        document.documentElement.style.overflow = 'hidden';
-        for (let el: Element = stage; el !== document.body; el = el.parentElement!)
-          for (const other of el.parentElement!.children)
-            if (other !== el && !other.hasAttribute('inert')) {
-              other.setAttribute('inert', '');
-              hidden.push(other);
-            }
-        leave.focus();
-        // iPhone has no fullscreen for pages; there the stage just covers the window.
-        stage.requestFullscreen?.().catch(() => {});
-      });
-      leave.addEventListener('click', exit);
-      document.addEventListener('keydown', (e) => e.key === 'Escape' && exit());
-      stage.addEventListener('fullscreenchange', () => !document.fullscreenElement && exit());
-    }
+    immerse.hidden = false;
+    immerse.addEventListener('click', () => {
+      const on = !player.classList.contains('lit');
+      dim(on);
+      if (!on) return;
+      if (player.contains(link)) link.click();
+      player.scrollIntoView({ block: 'nearest' });
+    });
+    // The dark area belongs to the player, so a click on it lands here.
+    player.addEventListener('click', (e) => e.target === player && dim(false));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && dim(false));
   }
 </script>
