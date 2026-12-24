@@ -684,6 +684,24 @@ a.ink-cover:hover img {
   inset: 0;
 }
 
+/* An embedded X post sets its own height. */
+.ink-talk .player.posted {
+  aspect-ratio: auto;
+}
+
+.ink-talk .posted :is(.stage, .frame),
+.ink-talk .posted iframe {
+  position: static;
+}
+
+.ink-talk .post:not(.posted *) {
+  visibility: hidden;
+}
+
+.ink-talk .player a[aria-busy] {
+  opacity: 0.5;
+}
+
 .ink-talk .leave {
   display: none;
 }

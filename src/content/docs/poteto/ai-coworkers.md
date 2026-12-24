@@ -10,7 +10,6 @@ talk:
   original: "The Rise Of AI Coworkers"
   duration: "1:00:06"
   youtube: "y1-9yeYLJUo"
-  bilibili: { id: BV1uGsY66EHh, label: 中英字幕 }
   figures:
     - { value: "7 周", label: "从第一行代码到上线" }
     - { value: "200 条", label: "做完一个功能的 Slack 讨论" }

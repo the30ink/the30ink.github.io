@@ -10,7 +10,6 @@ talk:
   original: "We Built Grok Bot. Here Are Our 14 Best Bots"
   duration: "45:04"
   youtube: "xZ5TEaleUdg"
-  bilibili: { id: BV1LjHR6iE1K, label: 中文配音 }
   figures:
     - { value: "5 美元", label: "二手麦克风没人买时，每周自动降价" }
     - { value: "30 分钟", label: "Bot 巡看一次 X 上的提及" }

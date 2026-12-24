@@ -39,8 +39,6 @@ export const collections = {
               // The recording: a YouTube video id, or the X post it was published in.
               youtube: z.string().optional(),
               x: z.string().url().optional(),
-              // Mirror with Chinese subtitles or dubbing.
-              bilibili: z.object({ id: z.string(), label: z.string() }).optional(),
               figures: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
             })
             .optional(),

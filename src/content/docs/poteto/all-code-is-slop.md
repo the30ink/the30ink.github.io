@@ -10,7 +10,6 @@ talk:
   original: "All Code Is Slop (Except Mine)"
   duration: "17:31"
   youtube: "O_zcc6Xl12g"
-  bilibili: { id: BV1qtWC6jE2e, label: 中英字幕 }
   figures:
     - { value: "10,926", label: 团队 10 月合并的 PR }
     - { value: "约 0.5%", label: 合并后又被撤回的比例 }

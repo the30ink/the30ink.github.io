@@ -10,7 +10,6 @@ talk:
   original: "LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX"
   duration: "1:05:36"
   youtube: "MN9dGgmLyso"
-  bilibili: { id: BV1AjH66gETc, label: 中英字幕 }
   figures:
     - { value: "约 300 万", label: "那场“2,500 个 PR”演讲的观看量" }
     - { value: "8 个", label: "Grok Bot 早期的巨型文件，每个过万行" }
