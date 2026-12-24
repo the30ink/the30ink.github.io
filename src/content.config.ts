@@ -12,6 +12,8 @@ export const collections = {
           date: z.coerce.date().optional(),
           // Cover image, 8:5.
           cover: image().optional(),
+          // One picture that sums the article up, shown in place of the cover on its page. `tall` is for phones.
+          poster: z.object({ wide: image(), tall: image(), alt: z.string() }).optional(),
           // Shown large at the top of the home page (the newest featured article wins).
           featured: z.boolean().default(false),
           // Chinese on the left, English on the right. See CLAUDE.md for the markup.

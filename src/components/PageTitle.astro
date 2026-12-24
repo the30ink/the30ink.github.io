@@ -3,7 +3,7 @@ import { isoDate, sectionOf } from '../sections';
 import Talk from './Talk.astro';
 
 const { entry } = Astro.locals.starlightRoute;
-const { title, description, date, cover, source, bilingual } = entry.data;
+const { title, description, date, cover, poster, source, bilingual } = entry.data;
 const isHome = entry.id === '' || entry.id === 'index';
 const section = sectionOf(entry.id);
 const modes = [
@@ -28,7 +28,13 @@ const modes = [
     </p>
     <h1 id="_top">{title}</h1>
     {source && <p class="original" lang="en">{source.title}</p>}
-    {cover && <span class="ink-cover wide"><img src={cover.src} width={cover.width} height={cover.height} alt="" /></span>}
+    {poster && (
+      <picture class="ink-poster">
+        <source media="(max-width: 820px)" srcset={poster.tall.src} width={poster.tall.width} height={poster.tall.height} />
+        <img src={poster.wide.src} width={poster.wide.width} height={poster.wide.height} alt={poster.alt} />
+      </picture>
+    )}
+    {cover && !poster && <span class="ink-cover wide"><img src={cover.src} width={cover.width} height={cover.height} alt="" /></span>}
     {source && (
       <div class="ink-source">
         <span>作者 {source.author}</span>

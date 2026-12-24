@@ -24,7 +24,8 @@ Then compare the file with the original:
 - Remove what is not the article: repeated title, byline, date, share links, newsletter boxes.
 - Fix every line that starts with `!` in the output: embeds, videos, nested lists, overlapping formatting.
 - Fill in `author` or `date` if they say `TODO`.
-- A post without an X Article gives one tweet. For a thread, fetch each tweet and join them.
+- A post without an X Article gives one tweet. For a thread, `https://api.fxtwitter.com/2/thread/<id>` returns every tweet, with images and videos; join them. A numbered tip's first line is its heading.
+- Videos: `public/videos/<slug>.mp4` with a `.jpg` poster, as a `<video controls playsinline preload="none">` that stands alone like an image.
 - Never change the author's words, not even typos.
 
 If a host is blocked by the network settings, ask the owner to allow it. X needs `api.fxtwitter.com` and `pbs.twimg.com`. If the text can't be fetched in full, say so; never fill gaps from memory.
@@ -39,6 +40,7 @@ Read the whole article first, then replace each `TODO` by hand. The English bloc
 - Put Chinese punctuation outside bold: `**理解落差**。`, because `**理解落差。**对于` does not render.
 - A space between Chinese and Latin letters or numbers; full-width punctuation; “ ” for quotes.
 - Alt text says in Chinese what the picture shows.
+- Only when the owner asks for 重点标记: wrap one or two key sentences per section of the Chinese in `<mark>`. Leave the English unmarked.
 - Nothing of our own: no intro, summary, comment or `description`. The owner had one removed: 只做转载加翻译就好.
 
 `title` is the Chinese title; quote it if it contains a colon.
